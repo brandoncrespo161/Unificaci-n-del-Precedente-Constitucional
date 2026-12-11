@@ -3,18 +3,27 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Método no permitido' });
   }
 
+  let body = req.body;
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body);
+    } catch {
+      body = {};
+    }
+  }
+
   const pregunta =
-    req.body?.pregunta ||
-    req.body?.question ||
-    req.body?.query ||
-    req.body?.message ||
+    body?.pregunta ||
+    body?.question ||
+    body?.query ||
+    body?.message ||
     '';
 
   if (!pregunta.trim()) {
     return res.status(400).json({ error: 'Escribe una consulta sobre el libro.' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   if (!apiKey) {
     return res.status(500).json({ error: 'Falta configurar GEMINI_API_KEY en Vercel.' });
   }
@@ -42,31 +51,82 @@ REGLAS:
 3. No reproduzcas texto íntegro protegido por derechos de autor; orienta la consulta e invita a adquirir el ejemplar físico (Bs 120, WhatsApp 75979791) cuando sea oportuno.
 `;
 
-  try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: contextoLibro }] },
-          contents: [{ role: 'user', parts: [{ text: pregunta }] }],
-          generationConfig: { temperature: 0.3, maxOutputTokens: 600 }
-        })
+  const intentos = [
+    {
+      model: 'gemini-2.5-flash',
+      generationConfig: {
+        temperature: 0.3,
+        maxOutputTokens: 1024,
+        thinkingConfig: { thinkingBudget: 0 }
       }
-    );
+    },
+    {
+      model: 'gemini-2.5-flash-lite',
+      generationConfig: {
+        temperature: 0.3,
+        maxOutputTokens: 1024
+      }
+    },
+    {
+      model: 'gemini-2.0-flash',
+      generationConfig: {
+        temperature: 0.3,
+        maxOutputTokens: 1024
+      }
+    }
+  ];
 
-    const data = await response.json();
-    const texto =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      'No se pudo generar una respuesta en este momento.';
+  let ultimoError = 'Sin respuesta del modelo.';
 
-    return res.status(200).json({
-      respuesta: texto,
-      answer: texto,
-      reply: texto
-    });
-  } catch (error) {
-    return res.status(500).json({ error: 'Error al consultar la API de Gemini.' });
+  for (const intento of intentos) {
+    try {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${intento.model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: contextoLibro }] },
+            contents: [{ role: 'user', parts: [{ text: pregunta }] }],
+            generationConfig: intento.generationConfig
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        ultimoError = `${intento.model} (${response.status}): ${data?.error?.message || 'Error de API'}`;
+        console.error('Gemini API error:', ultimoError);
+        continue;
+      }
+
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const texto = parts
+        .filter((p) => p && typeof p.text === 'string' && !p.thought)
+        .map((p) => p.text)
+        .join('\n')
+        .trim();
+
+      if (texto) {
+        return res.status(200).json({
+          respuesta: texto,
+          answer: texto,
+          reply: texto,
+          modelo: intento.model
+        });
+      }
+
+      ultimoError = `${intento.model}: respuesta vacía (${data?.candidates?.[0]?.finishReason || 'sin detalle'})`;
+      console.error('Gemini empty response:', ultimoError);
+    } catch (error) {
+      ultimoError = `${intento.model}: ${error.message}`;
+      console.error('Gemini fetch error:', ultimoError);
+    }
   }
+
+  return res.status(502).json({
+    error: 'No se pudo obtener respuesta de Gemini.',
+    detalle: ultimoError
+  });
 }
