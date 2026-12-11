@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unificación del Precedente Constitucional | M. Sc. Alberto Mercado Carrasco</title>
+  <meta name="description" content="La avocación constitucional en Bolivia. Obra jurídica de M. Sc. Alberto Mercado Carrasco publicada por Editorial INNOVA (Edición 2026, 326 páginas, tapa dura, Bs 120). Consulta virtual, simulador de sentencias y pedidos." />
+  <meta name="author" content="M. Sc. Alberto Mercado Carrasco" />
+
+  <!-- Open Graph / Redes Sociales (WhatsApp, Facebook, LinkedIn) -->
+  <meta property="og:type" content="book" />
+  <meta property="og:locale" content="es_BO" />
+  <meta property="og:title" content="Unificación del Precedente Constitucional — La avocación constitucional en Bolivia" />
+  <meta property="og:description" content="Obra de M. Sc. Alberto Mercado Carrasco (Editorial INNOVA, 2026 · 326 págs., tapa dura, Bs 120). Simulador de contradicciones del TCP, asistente virtual y citas exactas." />
+  <meta property="og:site_name" content="Editorial INNOVA — Bolivia" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Unificación del Precedente Constitucional | M. Sc. Alberto Mercado Carrasco" />
+  <meta name="twitter:description" content="La avocación constitucional en Bolivia. Edición 2026, tapa dura, papel ahuesado, Bs 120. Pedidos WhatsApp 75979791." />
+
+  <!-- Google Fonts: Playfair Display (Serif Editorial) & Inter (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0f1e36',
+              light: '#1a2f52',
+              dark: '#091324',
+            },
+            gold: {
+              DEFAULT: '#b88a3e',
+              light: '#d4af5a',
+              pale: '#f3ebd8',
+            },
+            burgundy: {
+              DEFAULT: '#7a1c24',
+              light: '#992630',
+              pale: '#f9ecee',
+            },
+            paper: {
+              DEFAULT: '#f8f5ef',
+              dark: '#efe9dc',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Estilos personalizados para Portada 3D y micro-animaciones -->
+  <style>
+    body {
+      background-color: #f8f5ef;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    /* Escena 3D de la Portada del Libro */
+    .book-scene {
+      perspective: 1400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .book-3d {
+      position: relative;
+      width: 265px;
+      height: 385px;
+      transform-style: preserve-3d;
+      transform: rotateY(-24deg) rotateX(6deg);
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .book-3d {
+        width: 295px;
+        height: 425px;
+      }
+    }
+
+    .book-3d:hover {
+      transform: rotateY(-6deg) rotateX(2deg) translateY(-6px);
+    }
+
+    .book-front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #162b4d 0%, #0f1e36 55%, #091324 100%);
+      border-radius: 3px 10px 10px 3px;
+      box-shadow:
+        inset 4px 0 10px rgba(255, 255, 255, 0.1),
+        inset -2px 0 6px rgba(0, 0, 0, 0.5),
+        18px 22px 35px rgba(9, 19, 36, 0.4);
+      transform: translateZ(20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 24px;
+      border: 1px solid rgba(184, 138, 62, 0.45);
+      overflow: hidden;
+    }
+
+    .book-front::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 14px;
+      width: 2px;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.12));
+    }
+
+    .book-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      background: linear-gradient(to right, #08101f, #132544 45%, #0c192e);
+      transform: rotateY(-90deg) translateZ(20px);
+      border-radius: 3px 0 0 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-top: 1px solid rgba(184, 138, 62, 0.35);
+      border-bottom: 1px solid rgba(184, 138, 62, 0.35);
+    }
+
+    .book-spine-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      color: #d4af5a;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0.92;
+    }
+
+    .book-pages {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      right: 0;
+      width: 36px;
+      background: repeating-linear-gradient(
+        to right,
+        #f8f5ef 0px,
+        #f8f5ef 2px,
+        #e7decb 2px,
+        #e7decb 3px
+      );
+      transform: rotateY(90deg) translateZ(247px);
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (min-width: 640px) {
+      .book-pages {
+        transform: rotateY(90deg) translateZ(277px);
+      }
+    }
+
+    .book-back {
+      position: absolute;
+      inset: 0;
+      background: #091324;
+      border-radius: 3px 10px 10px 3px;
+      transform: translateZ(-20px);
+      box-shadow: -10px 20px 35px rgba(9, 19, 36, 0.35);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bg-editorial-dots {
+      background-image: radial-gradient(rgba(15, 30, 54, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/25 selection:text-navy">
+
+  <!-- ==================== NAVEGACIÓN SUPERIOR ==================== -->
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md text-white border-b border-gold/25 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Marca -->
+        <a href="#inicio" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-light group-hover:bg-gold/25 transition">
+            <i data-lucide="scale" class="w-4 h-4"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif text-sm sm:text-base font-bold tracking-wide text-white">Precedente Constitucional</span>
+            <span class="block text-[10px] uppercase tracking-widest text-gold-light">Editorial INNOVA · 2026</span>
+          </div>
+        </a>
+
+        <!-- Enlaces Desktop -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+          <a href="#simulador" class="hover:text-gold-light transition">Simulador TCP</a>
+          <a href="#asistente" class="hover:text-gold-light transition">Libro Virtual</a>
+          <a href="#explorador" class="hover:text-gold-light transition">Índice y Glosario</a>
+          <a href="#difusion" class="hover:text-gold-light transition">Citar y Compartir</a>
+        </nav>
+
+        <!-- Botón CTA -->
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="abrirModalCita()"
+            class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-gold-pale hover:text-white border border-gold/35 px-3 py-2 rounded-lg transition"
+          >
+            <i data-lucide="quote" class="w-3.5 h-3.5 text-gold-light"></i>
+            <span>Citar obra</span>
+          </button>
+          <a
+            href="https://wa.me/59175979791?text=Hola%2C%20deseo%20adquirir%20el%20libro%20Unificaci%C3%B3n%20del%20Precedente%20Constitucional%20%28Edici%C3%B3n%202026%29."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-gold hover:bg-gold-light text-navy font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow transition"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Bs 120 · 75979791</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO + PORTADA VIRTUAL 3D ==================== -->
+  <section id="inicio" class="relative bg-navy text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#b88a3e 1px, transparent 1px); background-size: 32px 32px;"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-burgundy/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Columna Izquierda -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-burgundy/40 border border-gold/40 text-gold-pale text-xs font-medium tracking-wide">
+            <i data-lucide="award" class="w-3.5 h-3.5 text-gold-light"></i>
+            <span>Primera Edición 2026 · Editorial INNOVA · Cochabamba, Bolivia</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.2rem] font-bold leading-tight tracking-tight text-white">
+              UNIFICACIÓN DEL PRECEDENTE CONSTITUCIONAL
+            </h1>
+            <p class="font-serif italic text-xl sm:text-2xl text-gold-light">
+              La avocación constitucional en Bolivia
+            </p>
+          </div>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Obra doctrinal y metodológica sobre la <strong class="text-white">avocación constitucional</strong> como técnica excepcional de la Sala Plena del Tribunal Constitucional Plurinacional para resolver contradicciones jurisprudenciales y garantizar la seguridad jurídica.
+          </p>
+
+          <!-- Autor y Prólogo -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+              <span class="block text-[11px] uppercase tracking-wider text-gold-light">Autor</span>
+              <span class="font-serif text-base font-semibold text-white">M. Sc. Alberto Mercado Carrasco</span>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+              <span class="block text-[11px] uppercase tracking-wider text-gold-light">Prólogo</span>
+              <span class="font-serif text-base font-semibold text-white">Mg. C.S. Abel Zuazo Gutiérrez</span>
+            </div>
+          </div>
+
+          <!-- Ficha Comercial -->
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
+              <i data-lucide="book-open" class="w-3.5 h-3.5 text-gold-light"></i> 326 páginas
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold-light"></i> Tapa dura
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
+              <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-gold-light"></i> Papel ahuesado
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-light"></i> Edición 2026
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
+              <i data-lucide="file-badge" class="w-3.5 h-3.5 text-gold-light"></i> SENAPI 1-2655-D/2026
+            </span>
+          </div>
+
+          <!-- Precio + Botones de Acción -->
+          <div class="pt-2 space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-baseline gap-2 bg-gold/15 border border-gold/45 px-4 py-2 rounded-xl">
+                <span class="text-xs uppercase tracking-wider text-gold-light">Precio</span>
+                <span class="font-serif text-3xl font-bold text-white">Bs 120</span>
+              </div>
+              <span class="text-xs text-slate-300">Pedidos directos WhatsApp: <strong class="text-gold-light">+591 75979791</strong></span>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="https://wa.me/59175979791?text=Hola%2C%20deseo%20adquirir%20el%20libro%20Unificaci%C3%B3n%20del%20Precedente%20Constitucional%20%28Edici%C3%B3n%202026%29."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-navy font-bold px-5 py-3.5 rounded-xl shadow-lg shadow-gold/20 transition text-sm"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Pedir por WhatsApp 75979791</span>
+              </a>
+              <a
+                href="#asistente"
+                class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-5 py-3.5 rounded-xl transition text-sm"
+              >
+                <i data-lucide="sparkles" class="w-4 h-4 text-gold-light"></i>
+                <span>Consultar al Libro Virtual</span>
+              </a>
+              <button
+                type="button"
+                onclick="abrirModalCita()"
+                class="inline-flex items-center justify-center gap-2 bg-burgundy hover:bg-burgundy-light text-white border border-gold/30 font-semibold px-5 py-3.5 rounded-xl transition text-sm"
+              >
+                <i data-lucide="quote" class="w-4 h-4 text-gold-light"></i>
+                <span>Citar esta obra</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Portada Virtual 3D -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="book-scene py-4">
+            <div class="book-3d" title="Pasa el cursor para inclinar la portada 3D">
+              <div class="book-back"></div>
+              <div class="book-pages"></div>
+              <div class="book-spine">
+                <span class="book-spine-text">UNIFICACIÓN DEL PRECEDENTE CONSTITUCIONAL · A. MERCADO</span>
+              </div>
+              <div class="book-front">
+                <div class="pl-3">
+                  <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-gold-light mb-3">
+                    <span>Derecho Constitucional</span>
+                    <span>Edición 2026</span>
+                  </div>
+                  <div class="w-12 h-0.5 bg-gold mb-4"></div>
+                  <h2 class="font-serif text-xl sm:text-2xl font-bold leading-snug text-white tracking-wide">
+                    UNIFICACIÓN DEL PRECEDENTE CONSTITUCIONAL
+                  </h2>
+                  <p class="font-serif italic text-sm text-gold-light mt-3 leading-snug">
+                    La avocación constitucional en Bolivia
+                  </p>
+                </div>
+
+                <!-- Emblema central -->
+                <div class="pl-3 my-auto flex items-center justify-center py-3">
+                  <div class="w-20 h-20 rounded-full border border-gold/45 bg-burgundy/25 flex items-center justify-center">
+                    <i data-lucide="landmark" class="w-9 h-9 text-gold-light"></i>
+                  </div>
+                </div>
+
+                <!-- Pie de portada -->
+                <div class="pl-3 border-t border-gold/35 pt-3">
+                  <p class="text-xs font-semibold tracking-wider text-white uppercase">
+                    M. Sc. Alberto Mercado Carrasco
+                  </p>
+                  <div class="flex items-center justify-between mt-2">
+                    <span class="text-[10px] text-slate-300">Tapa dura · 326 págs.</span>
+                    <span class="text-[10px] font-bold tracking-widest uppercase text-gold-light">Editorial INNOVA</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 mt-2 flex items-center gap-1.5">
+            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-gold-light"></i>
+            <span>Pasa el cursor sobre la cubierta para ver el relieve 3D</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SIMULADOR RÁPIDO DE CONTRADICCIONES ==================== -->
+  <section id="simulador" class="py-16 sm:py-20 bg-paper border-b border-navy/10 bg-editorial-dots">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-burgundy">Simulador Jurisprudencial Interactivo</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">
+          Contradicciones en el TCP: Sala A vs. Sala B → Sala Plena
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Selecciona uno de los <strong>4 problemas procesales reales</strong> estudiados en el Capítulo III para visualizar cómo operó la contradicción entre Salas y cómo la unificó la Sala Plena mediante Avocación.
+        </p>
+      </div>
+
+      <!-- Selector de los 4 Casos -->
+      <div id="selector-casos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+        <!-- Renderizado dinámicamente -->
+      </div>
+
+      <!-- Visualizador Sala A vs. Sala B -> Sala Plena -->
+      <div id="visor-simulador" class="fade-in">
+        <!-- Renderizado dinámicamente -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ASISTENTE VIRTUAL DEL LIBRO (/api/consultar + LOCAL) ==================== -->
+  <section id="asistente" class="py-16 sm:py-20 bg-white border-b border-navy/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-gold">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Apartado Virtual Dinámico
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">
+          Asistente Virtual del Libro
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Consulta conceptos doctrinales, sentencias de avocación o criterios metodológicos. Te responderá con rigor y te indicará las <strong>páginas y cuadros exactos</strong> donde revisar en tu ejemplar impreso.
+        </p>
+      </div>
+
+      <div class="bg-paper rounded-2xl border border-navy/15 shadow-md p-4 sm:p-6">
+        <form id="form-consulta" class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="input-consulta"
+              type="text"
+              placeholder="Escribe tu consulta jurídica sobre la obra..."
+              class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white border border-navy/15 text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold text-sm sm:text-base"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white font-semibold px-6 py-3.5 rounded-xl shadow transition text-sm sm:text-base shrink-0"
+          >
+            <i data-lucide="send" class="w-4 h-4 text-gold-light"></i>
+            <span>Consultar</span>
+          </button>
+        </form>
+
+        <!-- Chips de preguntas rápidas -->
+        <div class="mt-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block mb-2">Preguntas rápidas:</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="consultarTema('¿Qué es la avocación constitucional?')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+              ¿Qué es la avocación constitucional?
+            </button>
+            <button type="button" onclick="consultarTema('Diferencia entre ratio decidendi y obiter dicta')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+              Diferencia entre ratio decidendi y obiter dicta
+            </button>
+            <button type="button" onclick="consultarTema('Avocación vs. Resolución de Doctrina Constitucional')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+              Avocación vs. Resolución de Doctrina Constitucional
+            </button>
+            <button type="button" onclick="consultarTema('¿Qué resuelve la SCP 0004/2026?')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+              ¿Qué resuelve la SCP 0004/2026?
+            </button>
+            <button type="button" onclick="consultarTema('Estructura de la sentencia constitucional')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+              Estructura de la sentencia constitucional
+            </button>
+            <button type="button" onclick="consultarTema('Límites y riesgos de la avocación')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+              Límites y riesgos de la avocación
+            </button>
+          </div>
+        </div>
+
+        <!-- Resultado de la consulta -->
+        <div id="resultado-consulta" class="mt-6 bg-white rounded-xl border border-navy/10 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="book-open-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-lg font-bold text-navy">Listo para orientar tu lectura</h3>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Formula cualquier pregunta sobre la obra o elige una de las consultas sugeridas. El sistema te entregará una síntesis doctrinal precisa y las <strong>páginas exactas</strong> de la edición impresa (326 págs., Editorial INNOVA).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. EXPLORADOR ESTRUCTURAL DE LA OBRA (3 PESTAÑAS) ==================== -->
+  <section id="explorador" class="py-16 sm:py-20 bg-paper border-b border-navy/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold">Arquitectura de la Obra</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">
+          Explorador Estructural del Libro
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Recorre los 6 capítulos, los 11 cuadros metodológicos, las 2 figuras y el glosario doctrinal con sus páginas exactas.
+        </p>
+      </div>
+
+      <!-- Pestañas -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8">
+        <button id="tab-btn-capitulos" onclick="cambiarTab('capitulos')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-navy text-white shadow">
+          <i data-lucide="book-open" class="w-4 h-4 text-gold-light"></i>
+          <span>1. Índice de Capítulos</span>
+        </button>
+        <button id="tab-btn-cuadros" onclick="cambiarTab('cuadros')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-navy border border-navy/15 hover:bg-gold-pale">
+          <i data-lucide="table-2" class="w-4 h-4 text-gold"></i>
+          <span>2. Cuadros (11) y Figuras (2)</span>
+        </button>
+        <button id="tab-btn-glosario" onclick="cambiarTab('glosario')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-navy border border-navy/15 hover:bg-gold-pale">
+          <i data-lucide="bookmark-check" class="w-4 h-4 text-burgundy"></i>
+          <span>3. Glosario Doctrinal</span>
+        </button>
+      </div>
+
+      <!-- Pestaña 1: Capítulos -->
+      <div id="tab-capitulos" class="fade-in space-y-3 max-w-4xl mx-auto"></div>
+
+      <!-- Pestaña 2: Cuadros y Figuras -->
+      <div id="tab-cuadros" class="hidden fade-in max-w-4xl mx-auto">
+        <div class="bg-white rounded-2xl border border-navy/15 shadow-sm overflow-hidden">
+          <div class="p-5 bg-navy text-white flex items-center justify-between">
+            <div>
+              <h3 class="font-serif text-lg font-bold">Índice de Cuadros Metodológicos y Figuras</h3>
+              <p class="text-xs text-slate-300 mt-0.5">Matrices comparativas y diagramas de procedimiento incluidos en la obra</p>
+            </div>
+            <i data-lucide="layers" class="w-6 h-6 text-gold-light"></i>
+          </div>
+          <div id="lista-cuadros" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+
+      <!-- Pestaña 3: Glosario Doctrinal -->
+      <div id="tab-glosario" class="hidden fade-in grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. DIFUSIÓN, CITACIÓN, CÁPSULAS, EMBED Y QR ==================== -->
+  <section id="difusion" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+      <!-- Cápsulas Compartibles -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-burgundy">Difusión Académica</span>
+          <h2 class="font-serif text-3xl font-bold text-navy mt-2">Cápsulas Listas para Compartir</h2>
+          <p class="text-slate-600 text-sm mt-2">Comparte ideas clave de la obra en WhatsApp, LinkedIn o Facebook en un clic.</p>
+        </div>
+        <div id="grid-capsulas" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- Tarjeta de Citación + Código QR + Embed -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Citación Rápida -->
+        <div class="lg:col-span-5 bg-paper rounded-2xl p-6 border border-navy/15 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center gap-2 text-burgundy font-bold text-xs uppercase tracking-wider mb-1">
+              <i data-lucide="quote" class="w-4 h-4"></i> Citar esta obra
+            </div>
+            <h3 class="font-serif text-xl font-bold text-navy">Referencias Bibliográficas</h3>
+            <div class="mt-4 space-y-3">
+              <div class="bg-white p-3.5 rounded-xl border border-navy/10">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-bold uppercase text-gold">APA 7.ª edición</span>
+                  <button type="button" onclick="copiarCita('apa')" class="text-xs font-semibold text-navy hover:text-gold inline-flex items-center gap-1">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
+                  </button>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Mercado Carrasco, A. (2026). <em>Unificación del precedente constitucional: La avocación constitucional en Bolivia</em>. Editorial INNOVA.
+                </p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-navy/10">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-bold uppercase text-gold">Formato Jurídico / Pie de página</span>
+                  <button type="button" onclick="copiarCita('juridico')" class="text-xs font-semibold text-navy hover:text-gold inline-flex items-center gap-1">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
+                  </button>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  MERCADO CARRASCO, Alberto. <em>Unificación del precedente constitucional: La avocación constitucional en Bolivia</em>. 1.ª ed. Cochabamba: Editorial INNOVA, 2026.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button type="button" onclick="compartirRed('whatsapp')" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+            </button>
+            <button type="button" onclick="compartirRed('linkedin')" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition">
+              <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
+            </button>
+            <button type="button" onclick="compartirRed('facebook')" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition">
+              <i data-lucide="facebook" class="w-3.5 h-3.5"></i> Facebook
+            </button>
+          </div>
+        </div>
+
+        <!-- Generador Embed -->
+        <div class="lg:col-span-4 bg-paper rounded-2xl p-6 border border-navy/15 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-gold font-bold text-xs uppercase tracking-wider mb-1">
+              <i data-lucide="code-2" class="w-4 h-4"></i> Inserción Externa
+            </div>
+            <h3 class="font-serif text-xl font-bold text-navy">Inserta el Libro Virtual</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Copia este código <code class="bg-white px-1 py-0.5 rounded text-navy">&lt;iframe&gt;</code> para insertar el asistente del libro en blogs jurídicos, Moodle o portales académicos.
+            </p>
+            <textarea
+              id="codigo-embed"
+              readonly
+              rows="4"
+              class="mt-3 w-full font-mono text-[11px] bg-navy text-gold-pale p-3 rounded-xl border border-navy/20 focus:outline-none resize-none"
+            ></textarea>
+          </div>
+          <button
+            type="button"
+            onclick="copiarEmbed()"
+            class="mt-3 w-full inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition"
+          >
+            <i data-lucide="copy" class="w-4 h-4 text-gold-light"></i>
+            <span>Copiar código Embed</span>
+          </button>
+        </div>
+
+        <!-- Tarjeta Código QR -->
+        <div class="lg:col-span-3 bg-navy text-white rounded-2xl p-6 border border-gold/35 shadow-sm flex flex-col items-center justify-between text-center">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gold-light">Para Clases y Presentaciones</span>
+            <h3 class="font-serif text-lg font-bold mt-1">Escanea el Libro Virtual</h3>
+          </div>
+          <div class="bg-white p-2.5 rounded-xl my-3 shadow-inner">
+            <img
+              id="qr-img"
+              src=""
+              alt="Código QR del Libro Virtual"
+              class="w-36 h-36 object-contain rounded"
+              onerror="this.src='https://placehold.co/160x160/f8f5ef/0f1e36?text=QR+Libro+2026'"
+            />
+          </div>
+          <p class="text-[11px] text-slate-300 leading-snug">
+            Proyecta este QR para que tus estudiantes o colegas consulten la obra desde su celular.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER EDITORIAL ==================== -->
+  <footer class="bg-navy-dark text-slate-300 border-t border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-8 space-y-2">
+          <p class="font-serif text-lg font-bold text-white">UNIFICACIÓN DEL PRECEDENTE CONSTITUCIONAL</p>
+          <p class="text-xs text-gold-light">La avocación constitucional en Bolivia · Primera Edición 2026</p>
+          <p class="text-xs text-slate-400 leading-relaxed pt-1">
+            © 2026 M. Sc. Alberto Mercado Carrasco · Editorial INNOVA · Cochabamba - Bolivia · Registro SENAPI: 1-2655-D/2026. Todos los derechos reservados. Prohibida su reproducción total o parcial sin autorización previa y escrita del titular de los derechos patrimoniales.
+          </p>
+        </div>
+        <div class="md:col-span-4 md:text-right space-y-1.5 text-xs">
+          <p class="text-white font-semibold">Pedidos y distribución</p>
+          <p class="text-slate-400">
+            WhatsApp:
+            <a
+              href="https://wa.me/59175979791?text=Hola%2C%20deseo%20adquirir%20el%20libro%20Unificaci%C3%B3n%20del%20Precedente%20Constitucional%20%28Edici%C3%B3n%202026%29."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-gold-light hover:underline font-semibold"
+            >+591 75979791</a>
+          </p>
+          <p class="text-slate-400">Precio: Bs 120 · Tapa dura · 326 páginas</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÓN FLOTANTE WHATSAPP ==================== -->
+  <a
+    href="https://wa.me/59175979791?text=Hola%2C%20deseo%20adquirir%20el%20libro%20Unificaci%C3%B3n%20del%20Precedente%20Constitucional%20%28Edici%C3%B3n%202026%29."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Pedidos WhatsApp 75979791"
+    class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-xl shadow-emerald-950/30 transition transform hover:scale-105"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="text-xs sm:text-sm font-bold">Pedidos 75979791</span>
+  </a>
+
+  <!-- ==================== MODAL CITAR ESTA OBRA ==================== -->
+  <div id="modal-cita" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-dark/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gold/40 fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <i data-lucide="quote" class="w-5 h-5 text-burgundy"></i>
+          <h3 class="font-serif text-xl font-bold text-navy">Citar esta obra</h3>
+        </div>
+        <button type="button" onclick="cerrarModalCita()" class="p-1.5 rounded-lg hover:bg-paper text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="mt-4 space-y-4">
+        <div class="bg-paper p-4 rounded-xl border border-navy/10">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold uppercase text-gold">APA 7.ª edición</span>
+            <button type="button" onclick="copiarCita('apa')" class="text-xs font-bold bg-navy text-white px-2.5 py-1 rounded-lg hover:bg-navy-light transition">
+              Copiar APA
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Mercado Carrasco, A. (2026). <em>Unificación del precedente constitucional: La avocación constitucional en Bolivia</em>. Editorial INNOVA.
+          </p>
+        </div>
+        <div class="bg-paper p-4 rounded-xl border border-navy/10">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold uppercase text-gold">Formato Jurídico / Pie de página</span>
+            <button type="button" onclick="copiarCita('juridico')" class="text-xs font-bold bg-navy text-white px-2.5 py-1 rounded-lg hover:bg-navy-light transition">
+              Copiar Jurídico
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            MERCADO CARRASCO, Alberto. <em>Unificación del precedente constitucional: La avocación constitucional en Bolivia</em>. 1.ª ed. Cochabamba: Editorial INNOVA, 2026.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST DE NOTIFICACIÓN ==================== -->
+  <div id="toast" class="fixed bottom-20 right-5 z-50 hidden bg-navy text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl border border-gold/40 items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-light"></i>
+    <span id="toast-msg">Copiado al portapapeles</span>
+  </div>
+
+  <!-- ==================== SCRIPT PRINCIPAL ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DATOS ESTRUCTURADOS DEL LIBRO
+    // =========================================================================
+
+    const CITAS = {
+      apa: 'Mercado Carrasco, A. (2026). Unificación del precedente constitucional: La avocación constitucional en Bolivia. Editorial INNOVA.',
+      juridico: 'MERCADO CARRASCO, Alberto. Unificación del precedente constitucional: La avocación constitucional en Bolivia. 1.ª ed. Cochabamba: Editorial INNOVA, 2026.'
+    };
+
+    const CASOS_SIMULADOR = [
+      {
+        id: 'detencion',
+        etiqueta: 'Caso 1 · 2022',
+        tituloCorto: 'Detención domiciliaria',
+        sentencia: 'SCP de Avocación 0001/2022',
+        fecha: '31 de marzo de 2022',
+        problema: '¿Procede la detención domiciliaria en ejecución penal por enfermedades graves/crónicas o únicamente por enfermedad incurable en fase terminal?',
+        salaA: {
+          criterio: 'Línea garantista / expansiva',
+          detalle: 'Flexibilizaba la acreditación médica permitiendo el beneficio por enfermedades graves o crónicas y restringía la impugnación de la víctima.'
+        },
+        salaB: {
+          criterio: 'Línea restrictiva / control de legalidad',
+          detalle: 'Exigía acreditación estricta de enfermedad incurable en fase terminal (Art. 113 Reglamento) y legitimación impugnatoria de víctima y Ministerio Público.'
+        },
+        unificacion: 'La Sala Plena estableció que la detención domiciliaria solo procede ante enfermedad incurable en fase terminal acreditada objetivamente, reconociendo legitimación a la víctima y al Ministerio Público para impugnar beneficios penitenciarios con perspectiva de género.',
+        ubicacion: 'Págs. 182–187 · Cuadro Nro. 4 (pág. 184)'
+      },
+      {
+        id: 'prueba',
+        etiqueta: 'Caso 2 · 2026',
+        tituloCorto: 'Carga de la prueba',
+        sentencia: 'SCP de Avocación 0001/2026',
+        fecha: '25 de febrero de 2026',
+        problema: '¿La carga de la prueba en la Acción de Libertad corresponde al accionante o se invierte automáticamente hacia la autoridad demandada por informalismo?',
+        salaA: {
+          criterio: 'Línea flexibilizadora',
+          detalle: 'Trasladaba la carga probatoria a la autoridad demandada bajo presunción de veracidad si no desvirtuaba los hechos denunciados.'
+        },
+        salaB: {
+          criterio: 'Línea formal-probatoria',
+          detalle: 'Exigía al accionante acompañar elementos mínimos de prueba conforme al art. 33.7 del Código Procesal Constitucional.'
+        },
+        unificacion: 'La Sala Plena fijó como regla general que el accionante asume la carga probatoria mínima. La inversión de la carga probatoria es excepcional y exige imposibilidad razonable debidamente fundamentada.',
+        ubicacion: 'Págs. 188–192 · Cuadro Nro. 5 (pág. 189)'
+      },
+      {
+        id: 'subsidiariedad',
+        etiqueta: 'Caso 3 · 2026',
+        tituloCorto: 'Subsidiariedad y reposición',
+        sentencia: 'SCP de Avocación 0003/2026',
+        fecha: '25 de febrero de 2026',
+        problema: '¿Debe agotarse previamente el recurso de reposición (art. 401 CPP) antes de activar la Acción de Libertad por dilaciones indebidas en medidas cautelares?',
+        salaA: {
+          criterio: 'Línea garantista directa',
+          detalle: 'Descartaba la reposición por considerarla ineficaz frente a la urgencia de tutela del derecho a la libertad personal.'
+        },
+        salaB: {
+          criterio: 'Línea formal-procesal',
+          detalle: 'Exigía el agotamiento obligatorio del recurso de reposición como mecanismo intraprocesal previo idóneo.'
+        },
+        unificacion: 'La Sala Plena armonizó subsidiariedad y tutela efectiva: cuando exista un mecanismo intraprocesal idóneo e inmediato como la reposición, debe agotarse previamente; persistiendo la lesión, queda habilitada la jurisdicción constitucional.',
+        ubicacion: 'Págs. 193–196 · Cuadro Nro. 6 (pág. 194)'
+      },
+      {
+        id: 'cesacion',
+        etiqueta: 'Caso 4 · 2026',
+        tituloCorto: 'Cesación de la lesión',
+        sentencia: 'SCP de Avocación 0004/2026',
+        fecha: '25 de febrero de 2026',
+        problema: '¿Procede el análisis de fondo de la Acción de Libertad cuando la privación o amenaza cesó antes del contradictorio, o opera la sustracción de materia?',
+        salaA: {
+          criterio: 'Línea innovativa (1999–2025)',
+          detalle: 'Admitía el análisis de fondo aun habiendo cesado la detención, con finalidad preventiva y disuasiva.'
+        },
+        salaB: {
+          criterio: 'Línea de pérdida de objeto',
+          detalle: 'Declaraba la improcedencia por sustracción de materia al no existir una lesión actual que restituir.'
+        },
+        unificacion: 'La Sala Plena consolidó la sustracción de materia: la Acción de Libertad exige una lesión o amenaza vigente. Si cesó antes de la notificación con el Auto de Admisión, es improcedente, preservando la remisión de antecedentes al Ministerio Público o vía disciplinaria (art. 28.II CPCo).',
+        ubicacion: 'Págs. 197–202 · Cuadro Nro. 7 (pág. 198)'
+      }
+    ];
+
+    const CAPITULOS = [
+      {
+        num: 'Capítulo I',
+        titulo: 'Jurisdicción constitucional y función del Tribunal Constitucional',
+        paginas: 'Págs. 23–62',
+        subtitulos: [
+          '1.1. Origen de la jurisdicción constitucional: control difuso y concentrado (págs. 24–28)',
+          '1.2. Evolución hacia el Estado constitucional de derecho (págs. 29–32)',
+          '1.3. La refundación constitucional y la Constitución de 2009 (págs. 32–34)',
+          '1.4. El TCP, elección popular de magistrados y legitimidad (págs. 34–39)',
+          '1.5. Funciones del TCP y articulación del pluralismo jurídico (págs. 40–52)',
+          '1.6. Organización del TCP: Sala Plena, 4 Salas y distribución interna (págs. 52–60)'
+        ]
+      },
+      {
+        num: 'Capítulo II',
+        titulo: 'El precedente constitucional en el Estado constitucional de derecho',
+        paginas: 'Págs. 65–125',
+        subtitulos: [
+          '2.1. La jurisprudencia constitucional como fuente formal y material (págs. 66–70)',
+          '2.2. El precedente como fuente del derecho y su evolución histórica (págs. 71–76)',
+          '2.3. Ratio decidendi, decisum, stare decisis, obiter dicta y falsa contradicción (págs. 77–91)',
+          '2.4. Estructura formal de la sentencia constitucional (págs. 92–99)',
+          '2.5. Fuerza vinculante vertical y horizontal del precedente (págs. 99–109)',
+          '2.6 y 2.7. Tipología de la jurisprudencia y de las 12 sentencias constitucionales (págs. 110–124)'
+        ]
+      },
+      {
+        num: 'Capítulo III',
+        titulo: 'La jurisprudencia constitucional boliviana y sus tensiones estructurales',
+        paginas: 'Págs. 129–205',
+        subtitulos: [
+          '3.1–3.4. Función, tutela judicial efectiva, alcance normativo y coherencia (págs. 130–144)',
+          '3.5. Problemática estructural: dispersión, contradicciones y uso inconsistente (págs. 145–164)',
+          '3.6. Metodología para la identificación de líneas jurisprudenciales (págs. 164–174)',
+          '3.7. Metodología para la determinación de contradicciones jurisprudenciales (págs. 175–180)',
+          '3.8. Casos paradigmáticos: SCP 0001/2022, 0001/2026, 0003/2026 y 0004/2026 (págs. 180–202)',
+          '3.9. Insuficiencia de los mecanismos actuales de unificación (págs. 203–205)'
+        ]
+      },
+      {
+        num: 'Capítulo IV',
+        titulo: 'La avocación constitucional: naturaleza, fundamento y alcance',
+        paginas: 'Págs. 209–246',
+        subtitulos: [
+          '4.1–4.3. Respuesta a la dispersión, concepto y fundamentos (CPE, Ley 027, Regl. 2026) (págs. 210–217)',
+          '4.4. Naturaleza jurídica dual y características estructurales (págs. 217–222)',
+          '4.5–4.6. Finalidad institucional, técnica excepcional y riesgos de desnaturalización (págs. 223–231)',
+          '4.7–4.8. Procedencia y función unificadora de la avocación (págs. 231–238)',
+          '4.9. Diferenciación entre avocación y resolución de doctrina constitucional (págs. 238–244)',
+          '4.10. Función institucional de la avocación (págs. 244–246)'
+        ]
+      },
+      {
+        num: 'Capítulo V',
+        titulo: 'Procedimiento y técnica de la avocación constitucional',
+        paginas: 'Págs. 251–292',
+        subtitulos: [
+          '5.1. Presupuestos, legitimación y modelo de procedencia (págs. 252–257)',
+          '5.2. Criterios de admisibilidad y suspensión de plazos (págs. 258–266)',
+          '5.3. Metodología de construcción del precedente de avocación en 6 etapas (págs. 267–277)',
+          '5.4. Proyección y modulación de los efectos del precedente (págs. 278–281)',
+          '5.5. Seguimiento, sistematización y derecho comparado (Col, Ecu, Per) (págs. 281–292)'
+        ]
+      },
+      {
+        num: 'Capítulo VI',
+        titulo: 'Avocación y racionalidad del Estado constitucional',
+        paginas: 'Págs. 297–318 · Bibliografía (pág. 321)',
+        subtitulos: [
+          '6.1. Seguridad jurídica y dimensión convencional / bloque de constitucionalidad (págs. 298–306)',
+          '6.2. Igualdad ante la ley, previsibilidad y riesgo de desigualdad estructural (págs. 306–310)',
+          '6.3. Control de la discrecionalidad judicial mediante la avocación (págs. 310–313)',
+          '6.4. Ingeniería jurisprudencial y legitimidad institucional del TCP (págs. 314–316)',
+          '6.5. Límites y riesgos de un uso expansivo de la avocación (págs. 316–318)',
+          'Bibliografía general y jurisprudencia citada (pág. 321)'
+        ]
+      }
+    ];
+
+    const CUADROS_FIGURAS = [
+      { tipo: 'Cuadro Nro. 1', titulo: 'Estructura del Tribunal Constitucional Plurinacional', pag: 'Pág. 53' },
+      { tipo: 'Cuadro Nro. 2', titulo: 'Estructura de la Sentencia Constitucional', pag: 'Pág. 95' },
+      { tipo: 'Cuadro Nro. 3', titulo: 'Partes de la Sentencia Constitucional Plurinacional', pag: 'Pág. 96' },
+      { tipo: 'Cuadro Nro. 4', titulo: 'Análisis jurisprudencial de la SCP de Avocación 0001/2022', pag: 'Pág. 184' },
+      { tipo: 'Cuadro Nro. 5', titulo: 'Análisis jurisprudencial de la SCP de Avocación 0001/2026', pag: 'Pág. 189' },
+      { tipo: 'Cuadro Nro. 6', titulo: 'Análisis jurisprudencial de la SCP de Avocación 0003/2026', pag: 'Pág. 194' },
+      { tipo: 'Cuadro Nro. 7', titulo: 'Análisis jurisprudencial de la SCP de Avocación 0004/2026', pag: 'Pág. 198' },
+      { tipo: 'Cuadro Nro. 8', titulo: 'Comparación entre avocación y resolución de doctrina constitucional', pag: 'Pág. 242' },
+      { tipo: 'Figura Nro. 1', titulo: 'Modelo de procedencia de la avocación constitucional', pag: 'Pág. 257' },
+      { tipo: 'Cuadro Nro. 9', titulo: 'Metodología de construcción del precedente de avocación', pag: 'Pág. 275' },
+      { tipo: 'Cuadro Nro. 10', titulo: 'Modelo metodológico de la avocación constitucional', pag: 'Pág. 280' },
+      { tipo: 'Cuadro Nro. 11', titulo: 'Herramientas de seguimiento y sistematización del precedente', pag: 'Pág. 289' },
+      { tipo: 'Figura Nro. 2', titulo: 'Modelo integral de sistematización del precedente de avocación', pag: 'Pág. 291' }
+    ];
+
+    const GLOSARIO = [
+      {
+        termino: 'Ratio decidendi',
+        pag: 'Págs. 77–81',
+        def: 'Núcleo normativo del precedente: razonamiento jurídico esencial que fundamenta directamente la decisión y posee fuerza vinculante para casos futuros análogos.'
+      },
+      {
+        termino: 'Decisum',
+        pag: 'Pág. 82',
+        def: 'Parte resolutiva de la sentencia (conceder, denegar, declarar inconstitucionalidad). Produce obligatoriedad inmediata para las partes, pero por sí sola no constituye la regla generalizable.'
+      },
+      {
+        termino: 'Obiter dicta',
+        pag: 'Págs. 84–87',
+        def: 'Consideraciones accesorias, ejemplos o reflexiones dichas de paso en la sentencia. Pueden tener fuerza persuasiva, pero carecen de fuerza vinculante obligatoria.'
+      },
+      {
+        termino: 'Stare decisis',
+        pag: 'Págs. 83–84',
+        def: 'Principio de obligatoriedad que impone a los jueces el deber de resolver casos análogos conforme a las rationes decidendi previas, salvo apartamiento expresamente justificado.'
+      },
+      {
+        termino: 'Falsa contradicción',
+        pag: 'Págs. 89–91',
+        def: 'Divergencia aparente que no habilita la avocación (p. ej., diferencias solo en el decisum, comparación de ratio con obiter dictum o supuestos fácticos distintos).'
+      },
+      {
+        termino: 'Avocación constitucional',
+        pag: 'Págs. 212–221',
+        def: 'Técnica excepcional de reasunción competencial por la Sala Plena del TCP sobre un caso concreto en trámite, orientada a unificar precedentes contradictorios.'
+      },
+      {
+        termino: 'Resolución de Doctrina Constitucional',
+        pag: 'Págs. 238–244',
+        def: 'Mecanismo abstracto y sistematizador mediante el cual la Sala Plena ordena líneas jurisprudenciales sobre ejes temáticos sin resolver un litigio concreto.'
+      }
+    ];
+
+    const CAPSULAS = [
+      {
+        etiqueta: 'Teoría del Precedente · Págs. 84–87',
+        titulo: 'No toda la sentencia obliga',
+        texto: 'Solo la ratio decidendi (razonamiento esencial cuya eliminación cambiaría el fallo) tiene fuerza vinculante; el obiter dicta es persuasivo y el decisum resuelve el caso concreto.',
+        share: '📚 ¿Sabías que no toda la sentencia constitucional es vinculante? Solo la ratio decidendi obliga a casos futuros. Descubre más en "Unificación del Precedente Constitucional" de M. Sc. Alberto Mercado Carrasco (Editorial INNOVA, 2026).'
+      },
+      {
+        etiqueta: 'Mecanismos del TCP · Págs. 238–244',
+        titulo: 'Avocación vs. Doctrina Constitucional',
+        texto: 'La avocación actúa sobre un caso concreto en trámite mediante reasunción competencial de Sala Plena; la resolución de doctrina opera en abstracto sobre ejes temáticos.',
+        share: '🏛️ Avocación (caso concreto en trámite) vs. Resolución de Doctrina Constitucional (ejes temáticos en abstracto). Revisa el Cuadro Nro. 8 en "Unificación del Precedente Constitucional" (Editorial INNOVA, pág. 242).'
+      },
+      {
+        etiqueta: 'Tesis Central · Págs. 20 y 230',
+        titulo: 'No es una nueva instancia de revisión',
+        texto: 'La avocación no es un recurso impugnativo a disposición de las partes, sino una técnica excepcional de última ratio de la Sala Plena frente a contradicciones reales.',
+        share: '⚖️ La avocación constitucional NO es un recurso de parte ni una instancia ordinaria de revisión: es una técnica excepcional de la Sala Plena del TCP. Obra de M. Sc. Alberto Mercado Carrasco (Edición 2026, Bs 120).'
+      }
+    ];
+
+    const KNOWLEDGE_BASE = [
+      {
+        keywords: ['avocacion', 'que es', 'concepto', 'naturaleza', 'procedencia', 'sala plena', 'ley 027'],
+        titulo: '¿Qué es la avocación constitucional?',
+        respuesta: 'La <strong>avocación constitucional</strong> es una técnica excepcional de reasunción competencial con finalidad unificadora del precedente. Permite a la Sala Plena del Tribunal Constitucional Plurinacional asumir el conocimiento de un asunto en revisión inicialmente radicado en una Sala cuando existen contradicciones relevantes que comprometen la coherencia del sistema. Se sustenta en los Arts. 196 y 202.6 de la CPE, el Art. 28.I.15–16 de la Ley 027 y el Reglamento de Unificación Jurisprudencial de 2026.',
+        capitulo: 'Capítulos IV y V',
+        paginas: ['Págs. 19–20 (Tesis central)', 'Págs. 212–221 (Concepto y características)', 'Pág. 257 (Figura Nro. 1)']
+      },
+      {
+        keywords: ['ratio', 'decidendi', 'obiter', 'dicta', 'decisum', 'diferencia', 'vinculante'],
+        titulo: 'Diferencia entre ratio decidendi y obiter dicta',
+        respuesta: 'La <strong>ratio decidendi</strong> es el razonamiento jurídico esencial que sustenta el fallo y posee fuerza vinculante para casos futuros análogos (se verifica con el test de eliminación y su conexión con los hechos relevantes). El <strong>obiter dictum</strong> agrupa reflexiones accesorias o ejemplos dichos de paso que pueden persuadir, pero <em>no obligan</em>. Por su parte, el <strong>decisum</strong> es la parte resolutiva concreta para las partes.',
+        capitulo: 'Capítulo II',
+        paginas: ['Págs. 77–81 (Ratio decidendi)', 'Pág. 82 (Decisum)', 'Págs. 84–87 (Ratio vs. Obiter dicta)']
+      },
+      {
+        keywords: ['doctrina', 'resolucion', 'rdc', 'vs', 'comparacion', 'cuadro 8'],
+        titulo: 'Avocación vs. Resolución de Doctrina Constitucional',
+        respuesta: 'Ambos mecanismos unifican jurisprudencia pero operan con lógicas complementarias: la <strong>avocación</strong> es concreta y casuística (la Sala Plena reasume competencia sobre una causa en trámite para resolver el caso y fijar precedente), mientras que la <strong>resolución de doctrina constitucional</strong> es abstracta y sistematizadora (ordena líneas jurisprudenciales sobre ejes temáticos sin resolver un litigio específico y puede promoverla cualquier magistrado).',
+        capitulo: 'Capítulo IV',
+        paginas: ['Págs. 238–244 (Diferenciación estructural)', 'Pág. 242 (Cuadro Nro. 8 comparativo)']
+      },
+      {
+        keywords: ['0004/2026', 'cesacion', 'lesion', 'sustraccion', 'materia', 'perdida', 'objeto'],
+        titulo: '¿Qué resuelve la SCP de Avocación 0004/2026?',
+        respuesta: 'Emitida el 25 de febrero de 2026, resuelve una contradicción de más de dos décadas sobre la acción de libertad cuando la lesión ya cesó. La Sala Plena consolidó la <strong>sustracción de materia o pérdida del objeto procesal</strong>: la acción de libertad requiere una lesión o amenaza vigente; si cesó antes de la notificación con el Auto de Admisión (o hubo desistimiento), corresponde la improcedencia, preservando la facultad de remitir antecedentes al Ministerio Público o vía disciplinaria (Art. 28.II CPCo).',
+        capitulo: 'Capítulo III',
+        paginas: ['Págs. 197–202 (Análisis completo)', 'Pág. 198 (Cuadro Nro. 7)']
+      },
+      {
+        keywords: ['estructura', 'sentencia', 'partes', 'encabezado', 'por tanto', 'cuadro 2', 'cuadro 3'],
+        titulo: 'Estructura formal de la sentencia constitucional',
+        respuesta: 'Conforme al Manual de Normas de Estilo del TCP, la sentencia se organiza funcionalmente en: <strong>Encabezado</strong> (identificación), <strong>I. Antecedentes con relevancia jurídica</strong>, <strong>II. Conclusiones</strong> (hechos probados), <strong>III. Fundamentos jurídicos del fallo</strong> (donde se construye la <em>ratio decidendi</em>) y <strong>POR TANTO</strong> (parte resolutiva o <em>decisum</em>).',
+        capitulo: 'Capítulo II',
+        paginas: ['Págs. 92–99 (Estructura formal)', 'Pág. 95 (Cuadro Nro. 2)', 'Pág. 96 (Cuadro Nro. 3 modelo)']
+      },
+      {
+        keywords: ['limites', 'riesgos', 'desnaturalizacion', 'expansivo', 'cosa juzgada', 'juez natural'],
+        titulo: 'Límites y riesgos de un uso expansivo de la avocación',
+        respuesta: 'La avocación es una potestad de <em>última ratio</em>. Un uso expansivo o sin motivación reforzada implica riesgos serios: transformarla en una instancia encubierta de revisión ordinaria, afectar el principio del juez natural, vulnerar la <strong>cosa juzgada constitucional</strong> (Resolución TCP-01/2024: no procede sobre causas ya resueltas), instrumentalizarla políticamente o rigidizar la tutela de derechos.',
+        capitulo: 'Capítulos IV y VI',
+        paginas: ['Págs. 230–231 (Riesgos de desnaturalización)', 'Págs. 258–259 (Cosa juzgada)', 'Págs. 316–318 (Límites al uso expansivo)']
+      },
+      {
+        keywords: ['0001/2022', 'detencion', 'domiciliaria', 'terminal', 'cronica', 'genero'],
+        titulo: 'SCP de Avocación 0001/2022 — Detención domiciliaria',
+        respuesta: 'Primera sentencia de avocación en Bolivia (31 de marzo de 2022). Unificó que la detención domiciliaria en ejecución penal procede únicamente ante <strong>enfermedad incurable en fase terminal</strong> acreditada objetivamente (Art. 113 Reglamento), reconociendo legitimación a la víctima y al Ministerio Público para impugnar beneficios penitenciarios con perspectiva de género.',
+        capitulo: 'Capítulo III',
+        paginas: ['Págs. 182–187 (Análisis del caso)', 'Pág. 184 (Cuadro Nro. 4)']
+      },
+      {
+        keywords: ['0001/2026', 'carga', 'prueba', 'informalismo', 'inversion'],
+        titulo: 'SCP de Avocación 0001/2026 — Carga de la prueba',
+        respuesta: 'Emitida el 25 de febrero de 2026. Fijó como regla general que el accionante asume la carga probatoria mínima en la acción de libertad (Art. 33.7 CPCo); la inversión probatoria hacia la autoridad demandada procede solo de forma excepcional y debidamente fundamentada.',
+        capitulo: 'Capítulo III',
+        paginas: ['Págs. 188–192 (Análisis del caso)', 'Pág. 189 (Cuadro Nro. 5)']
+      },
+      {
+        keywords: ['0003/2026', 'subsidiariedad', 'reposicion', 'dilacion', '401'],
+        titulo: 'SCP de Avocación 0003/2026 — Subsidiariedad y recurso de reposición',
+        respuesta: 'Emitida el 25 de febrero de 2026. Estableció que frente a dilaciones indebidas en medidas cautelares debe agotarse previamente el recurso de reposición (Art. 401 CPP) cuando resulte idóneo e inmediato; persistiendo la lesión, queda habilitada la acción de libertad.',
+        capitulo: 'Capítulo III',
+        paginas: ['Págs. 193–196 (Análisis del caso)', 'Pág. 194 (Cuadro Nro. 6)']
+      }
+    ];
+
+    // =========================================================================
+    // 2. RENDERIZADO DE SECCIONES
+    // =========================================================================
+
+    function renderSimulador(casoId) {
+      const selector = document.getElementById('selector-casos');
+      selector.innerHTML = CASOS_SIMULADOR.map(c => {
+        const activo = c.id === casoId;
+        return `
+          <button
+            type="button"
+            onclick="renderSimulador('${c.id}')"
+            class="text-left p-4 rounded-xl border transition ${
+              activo
+                ? 'bg-navy text-white border-gold shadow-md'
+                : 'bg-white text-navy border-navy/15 hover:border-gold/60'
+            }"
+          >
+            <span class="block text-[10px] font-bold uppercase tracking-wider ${activo ? 'text-gold-light' : 'text-burgundy'}">${c.etiqueta}</span>
+            <span class="block font-serif text-base font-bold mt-0.5">${c.tituloCorto}</span>
+            <span class="block text-[11px] mt-1 ${activo ? 'text-slate-300' : 'text-slate-500'}">${c.sentencia}</span>
+          </button>
+        `;
+      }).join('');
+
+      const caso = CASOS_SIMULADOR.find(c => c.id === casoId) || CASOS_SIMULADOR[0];
+      const visor = document.getElementById('visor-simulador');
+      visor.innerHTML = `
+        <div class="bg-white rounded-2xl border border-navy/15 shadow-sm p-5 sm:p-8 space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-gold">${caso.sentencia} · ${caso.fecha}</span>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy mt-1">${caso.problema}</h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-pale text-navy text-xs font-bold">
+              <i data-lucide="book-marked" class="w-3.5 h-3.5 text-gold"></i> ${caso.ubicacion}
+            </span>
+          </div>
+
+          <!-- Sala A vs Sala B -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-xl p-5 bg-emerald-50/60 border border-emerald-600/30">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-serif text-lg font-bold text-navy">Sala A</span>
+                <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">✓</span>
+              </div>
+              <p class="text-xs font-bold uppercase tracking-wide text-emerald-900 mb-1">${caso.salaA.criterio}</p>
+              <p class="text-sm text-slate-700 leading-relaxed">${caso.salaA.detalle}</p>
+            </div>
+
+            <div class="rounded-xl p-5 bg-burgundy-pale/70 border border-burgundy/30">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-serif text-lg font-bold text-navy">Sala B</span>
+                <span class="w-8 h-8 rounded-full bg-burgundy text-white flex items-center justify-center font-bold text-sm">✕</span>
+              </div>
+              <p class="text-xs font-bold uppercase tracking-wide text-burgundy mb-1">${caso.salaB.criterio}</p>
+              <p class="text-sm text-slate-700 leading-relaxed">${caso.salaB.detalle}</p>
+            </div>
+          </div>
+
+          <!-- Resolución Sala Plena -->
+          <div class="bg-navy text-white rounded-xl p-5 border border-gold/40">
+            <div class="flex items-center gap-2 text-gold-light text-xs font-bold uppercase tracking-wider mb-2">
+              <i data-lucide="landmark" class="w-4 h-4"></i>
+              <span>Unificación por Sala Plena (Avocación Constitucional)</span>
+            </div>
+            <p class="text-sm text-slate-100 leading-relaxed">${caso.unificacion}</p>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderCapitulos() {
+      const container = document.getElementById('tab-capitulos');
+      container.innerHTML = CAPITULOS.map((cap, idx) => `
+        <div class="bg-white rounded-2xl border border-navy/15 shadow-sm overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleAcordeon(${idx})"
+            class="w-full text-left px-5 sm:px-6 py-4 flex items-center justify-between gap-4 hover:bg-paper/70 transition"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-navy text-gold-light w-fit">${cap.num}</span>
+              <h3 class="font-serif text-base sm:text-lg font-bold text-navy">${cap.titulo}</h3>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="hidden sm:inline text-xs font-semibold text-gold bg-gold-pale px-2.5 py-1 rounded-full">${cap.paginas}</span>
+              <i id="icon-acordeon-${idx}" data-lucide="chevron-down" class="w-5 h-5 text-navy transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}"></i>
+            </div>
+          </button>
+          <div id="body-acordeon-${idx}" class="${idx === 0 ? '' : 'hidden'} px-5 sm:px-6 pb-5 pt-2 border-t border-slate-100">
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+              ${cap.subtitulos.map(s => `
+                <li class="flex items-start gap-2">
+                  <span class="text-gold font-bold mt-0.5">•</span>
+                  <span>${s}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCuadros() {
+      const container = document.getElementById('lista-cuadros');
+      container.innerHTML = CUADROS_FIGURAS.map(item => `
+        <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-paper/60 transition">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md ${item.tipo.startsWith('Figura') ? 'bg-burgundy-pale text-burgundy' : 'bg-gold-pale text-navy'} shrink-0">${item.tipo}</span>
+            <h4 class="font-medium text-sm text-navy">${item.titulo}</h4>
+          </div>
+          <span class="text-xs font-bold text-gold shrink-0 bg-paper px-3 py-1 rounded-full border border-gold/30 w-fit">${item.pag}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderGlosario() {
+      const container = document.getElementById('tab-glosario');
+      container.innerHTML = GLOSARIO.map(g => `
+        <div class="bg-white rounded-2xl p-5 border border-navy/15 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="font-serif text-lg font-bold text-navy">${g.termino}</h3>
+            <span class="text-[11px] font-bold text-burgundy bg-burgundy-pale px-2.5 py-0.5 rounded-full">${g.pag}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${g.def}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderCapsulas() {
+      const container = document.getElementById('grid-capsulas');
+      container.innerHTML = CAPSULAS.map((cap, idx) => `
+        <div class="bg-paper rounded-2xl p-5 border border-navy/15 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold">${cap.etiqueta}</span>
+            <h3 class="font-serif text-lg font-bold text-navy mt-1 mb-2">${cap.titulo}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${cap.texto}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-navy/10 flex flex-wrap gap-2">
+            <button type="button" onclick="copiarCapsula(${idx})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-navy hover:text-white text-navy border border-navy/15 text-xs font-semibold transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
+            </button>
+            <button type="button" onclick="compartirCapsulaWA(${idx})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/10 hover:bg-emerald-600 text-emerald-800 hover:text-white text-xs font-semibold transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 3. INTERACCIONES UI, CITACIÓN, REDES Y MODAL
+    // =========================================================================
+
+    function toggleAcordeon(idx) {
+      document.getElementById(`body-acordeon-${idx}`).classList.toggle('hidden');
+      document.getElementById(`icon-acordeon-${idx}`).classList.toggle('rotate-180');
+    }
+
+    function cambiarTab(tab) {
+      ['capitulos', 'cuadros', 'glosario'].forEach(t => {
+        const panel = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-navy text-white shadow';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-navy border border-navy/15 hover:bg-gold-pale';
+        }
+      });
+    }
+
+    function abrirModalCita() {
+      const modal = document.getElementById('modal-cita');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function cerrarModalCita() {
+      const modal = document.getElementById('modal-cita');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(mensaje) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = mensaje;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function copyFallback(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copiarCita(tipo) {
+      copyFallback(CITAS[tipo], tipo === 'apa' ? 'Cita APA 7.ª ed. copiada' : 'Cita en formato jurídico copiada');
+    }
+
+    function copiarCapsula(idx) {
+      copyFallback(`${CAPSULAS[idx].share}\n${window.location.href}`, 'Cápsula copiada para redes');
+    }
+
+    function compartirCapsulaWA(idx) {
+      const txt = encodeURIComponent(`${CAPSULAS[idx].share}\n${window.location.href}`);
+      window.open(`https://wa.me/?text=${txt}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function compartirRed(red) {
+      const url = encodeURIComponent(window.location.href);
+      const txt = encodeURIComponent('Unificación del Precedente Constitucional: La avocación constitucional en Bolivia — M. Sc. Alberto Mercado Carrasco (Editorial INNOVA, 2026).');
+      let link = '';
+      if (red === 'whatsapp') link = `https://wa.me/?text=${txt}%20${url}`;
+      if (red === 'linkedin') link = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+      if (red === 'facebook') link = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+      if (link) window.open(link, '_blank', 'noopener,noreferrer');
+    }
+
+    function copiarEmbed() {
+      copyFallback(document.getElementById('codigo-embed').value, 'Código <iframe> copiado');
+    }
+
+    // =========================================================================
+    // 4. ASISTENTE VIRTUAL: CONEXIÓN A /api/consultar + RESPALDO SEMÁNTICO LOCAL
+    // =========================================================================
+
+    function normalizar(str) {
+      return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function buscarLocal(pregunta) {
+      const q = normalizar(pregunta);
+      const palabras = q.split(/\s+/).filter(w => w.length > 2);
+      let mejor = null;
+      let maxScore = 0;
+
+      for (const item of KNOWLEDGE_BASE) {
+        let score = 0;
+        const tNorm = normalizar(item.titulo);
+        for (const kw of item.keywords) {
+          const kwNorm = normalizar(kw);
+          if (q.includes(kwNorm)) score += 5;
+          for (const p of palabras) {
+            if (kwNorm.includes(p) || p.includes(kwNorm)) score += 2;
+          }
+        }
+        for (const p of palabras) {
+          if (tNorm.includes(p)) score += 2;
+        }
+        if (score > maxScore) {
+          maxScore = score;
+          mejor = item;
+        }
+      }
+
+      if (mejor && maxScore >= 2) return mejor;
+
+      return {
+        titulo: 'Orientación general en la obra',
+        respuesta: 'La obra <em>Unificación del Precedente Constitucional: La avocación constitucional en Bolivia</em> (326 págs., Editorial INNOVA, 2026) desarrolla la jurisdicción constitucional (Cap. I), la teoría del precedente y la <em>ratio decidendi</em> (Cap. II), las tensiones y 4 sentencias de avocación 2022–2026 (Cap. III), la naturaleza de la avocación y su diferencia con la resolución de doctrina (Cap. IV), el procedimiento metodológico (Cap. V) y su impacto en la seguridad jurídica e igualdad (Cap. VI).',
+        capitulo: 'Índice General',
+        paginas: ['Págs. 9–13 (Índice General)', 'Pág. 15 (Índice de Cuadros)', 'Pág. 17 (Índice de Figuras)']
+      };
+    }
+
+    function renderRespuesta(datos, esIA = false) {
+      const box = document.getElementById('resultado-consulta');
+      box.innerHTML = `
+        <div class="fade-in space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-navy text-gold-light text-xs font-bold">${datos.capitulo}</span>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-navy">${datos.titulo}</h3>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${esIA ? 'bg-emerald-100 text-emerald-800' : 'bg-gold-pale text-navy'}">
+              ${esIA ? '✨ Respuesta IA en vivo' : '📖 Guía Doctrinal del Libro'}
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${datos.respuesta}</p>
+
+          <div class="bg-paper rounded-xl p-4 border border-gold/35">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-1.5 mb-2">
+              <i data-lucide="book-marked" class="w-4 h-4 text-gold"></i>
+              Páginas exactas donde revisar en la edición impresa:
+            </span>
+            <div class="flex flex-wrap gap-2">
+              ${datos.paginas.map(p => `
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-white border border-navy/15 text-xs font-semibold text-navy">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-gold"></i> ${p}
+                </span>
+              `).join('')}
+            </div>
+            <p class="text-[11px] text-slate-500 mt-3">
+              Esta consulta es una guía de orientación. El desarrollo doctrinal íntegro y los cuadros metodológicos completos se encuentran en la edición física (Bs 120 · Pedidos WhatsApp 75979791).
+            </p>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    async function ejecutarConsulta(pregunta) {
+      const box = document.getElementById('resultado-consulta');
+      const localMatch = buscarLocal(pregunta);
+
+      box.innerHTML = `
+        <div class="flex items-center gap-3 text-sm text-slate-600 py-4">
+          <div class="w-5 h-5 border-2 border-gold border-t-navy rounded-full animate-spin"></div>
+          <span>Consultando la obra de M. Sc. Alberto Mercado Carrasco...</span>
+        </div>
+      `;
+
+      try {
+        const res = await fetch('/api/consultar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pregunta })
+        });
+        if (!res.ok) throw new Error('Endpoint no disponible');
+        const data = await res.json();
+        if (!data || !data.respuesta) throw new Error('Sin respuesta');
+
+        renderRespuesta({
+          titulo: pregunta,
+          respuesta: data.respuesta.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>'),
+          capitulo: data.capitulo || localMatch.capitulo,
+          paginas: Array.isArray(data.paginas) && data.paginas.length ? data.paginas : localMatch.paginas
+        }, true);
+      } catch (e) {
+        // Respaldo automático y silencioso al motor semántico local
+        renderRespuesta(localMatch, false);
+      }
+    }
+
+    function consultarTema(tema) {
+      const input = document.getElementById('input-consulta');
+      input.value = tema;
+      document.getElementById('asistente').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      ejecutarConsulta(tema);
+    }
+
+    // =========================================================================
+    // 5. INICIALIZACIÓN
+    // =========================================================================
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSimulador('detencion');
+      renderCapitulos();
+      renderCuadros();
+      renderGlosario();
+      renderCapsulas();
+
+      // Embed dinámico
+      const baseUrl = window.location.href.split('#')[0];
+      document.getElementById('codigo-embed').value =
+        `<iframe src="${baseUrl}#asistente" width="100%" height="620" style="border:1px solid #b88a3e; border-radius:12px;" title="Unificación del Precedente Constitucional - Libro Virtual" loading="lazy"></iframe>`;
+
+      // QR dinámico
+      const qrData = encodeURIComponent(baseUrl.startsWith('http') ? baseUrl : 'https://wa.me/59175979791');
+      document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=0f1e36&bgcolor=ffffff&data=${qrData}`;
+
+      // Formulario
+      document.getElementById('form-consulta').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = document.getElementById('input-consulta').value.trim();
+        if (q) ejecutarConsulta(q);
+      });
+
+      // Cerrar modal al hacer clic fuera
+      document.getElementById('modal-cita').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-cita') cerrarModalCita();
+      });
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
