@@ -65,10 +65,14 @@
 
   <!-- Estilos personalizados para Portada 3D y micro-animaciones -->
   <style>
+    html,
+    body {
+      overflow-x: clip;
+    }
+
     body {
       background-color: #f8f5ef;
       color: #1e293b;
-      overflow-x: hidden;
     }
 
     /* Escena 3D de la Portada del Libro */
@@ -77,16 +81,25 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      width: 100%;
     }
 
     .book-3d {
       position: relative;
-      width: 265px;
-      height: 385px;
+      width: 220px;
+      height: 320px;
       transform-style: preserve-3d;
-      transform: rotateY(-24deg) rotateX(6deg);
+      transform: rotateY(-20deg) rotateX(5deg);
       transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
       cursor: pointer;
+    }
+
+    @media (min-width: 400px) {
+      .book-3d {
+        width: 265px;
+        height: 385px;
+        transform: rotateY(-24deg) rotateX(6deg);
+      }
     }
 
     @media (min-width: 640px) {
@@ -96,7 +109,8 @@
       }
     }
 
-    .book-3d:hover {
+    .book-3d:hover,
+    .book-3d.is-tilted {
       transform: rotateY(-6deg) rotateX(2deg) translateY(-6px);
     }
 
@@ -113,9 +127,15 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 26px 24px;
+      padding: 18px 16px;
       border: 1px solid rgba(184, 138, 62, 0.45);
       overflow: hidden;
+    }
+
+    @media (min-width: 400px) {
+      .book-front {
+        padding: 26px 24px;
+      }
     }
 
     .book-front::before {
@@ -123,9 +143,15 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 14px;
+      left: 12px;
       width: 2px;
       background: linear-gradient(to right, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.12));
+    }
+
+    @media (min-width: 400px) {
+      .book-front::before {
+        left: 14px;
+      }
     }
 
     .book-spine {
@@ -149,11 +175,18 @@
       transform: rotate(180deg);
       color: #d4af5a;
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 9.5px;
-      letter-spacing: 0.16em;
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       white-space: nowrap;
       opacity: 0.92;
+    }
+
+    @media (min-width: 400px) {
+      .book-spine-text {
+        font-size: 9.5px;
+        letter-spacing: 0.16em;
+      }
     }
 
     .book-pages {
@@ -169,8 +202,14 @@
         #e7decb 2px,
         #e7decb 3px
       );
-      transform: rotateY(90deg) translateZ(247px);
+      transform: rotateY(90deg) translateZ(202px);
       box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (min-width: 400px) {
+      .book-pages {
+        transform: rotateY(90deg) translateZ(247px);
+      }
     }
 
     @media (min-width: 640px) {
@@ -207,33 +246,33 @@
 
   <!-- ==================== NAVEGACIÓN SUPERIOR ==================== -->
   <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md text-white border-b border-gold/25 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-2 h-16">
         <!-- Marca -->
-        <a href="#inicio" class="flex items-center gap-2.5 group">
-          <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-light group-hover:bg-gold/25 transition">
+        <a href="#inicio" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-light group-hover:bg-gold/25 transition shrink-0">
             <i data-lucide="scale" class="w-4 h-4"></i>
           </div>
-          <div class="leading-tight">
-            <span class="block font-serif text-sm sm:text-base font-bold tracking-wide text-white">Precedente Constitucional</span>
-            <span class="block text-[10px] uppercase tracking-widest text-gold-light">Editorial INNOVA · 2026</span>
+          <div class="leading-tight min-w-0">
+            <span class="block font-serif text-xs min-[380px]:text-sm sm:text-base font-bold tracking-wide text-white truncate">Precedente Constitucional</span>
+            <span class="block text-[9px] min-[380px]:text-[10px] uppercase tracking-widest text-gold-light truncate">Editorial INNOVA · 2026</span>
           </div>
         </a>
 
         <!-- Enlaces Desktop -->
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+        <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-slate-200 shrink-0">
           <a href="#simulador" class="hover:text-gold-light transition">Simulador TCP</a>
           <a href="#asistente" class="hover:text-gold-light transition">Libro Virtual</a>
           <a href="#explorador" class="hover:text-gold-light transition">Índice y Glosario</a>
           <a href="#difusion" class="hover:text-gold-light transition">Citar y Compartir</a>
         </nav>
 
-        <!-- Botón CTA -->
-        <div class="flex items-center gap-2">
+        <!-- Botón CTA + Menú Móvil -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onclick="abrirModalCita()"
-            class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-gold-pale hover:text-white border border-gold/35 px-3 py-2 rounded-lg transition"
+            class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-gold-pale hover:text-white border border-gold/35 px-3 py-2 rounded-lg transition whitespace-nowrap"
           >
             <i data-lucide="quote" class="w-3.5 h-3.5 text-gold-light"></i>
             <span>Citar obra</span>
@@ -242,12 +281,41 @@
             href="https://wa.me/59175979791?text=Hola%2C%20deseo%20adquirir%20el%20libro%20Unificaci%C3%B3n%20del%20Precedente%20Constitucional%20%28Edici%C3%B3n%202026%29."
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 bg-gold hover:bg-gold-light text-navy font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow transition"
+            class="inline-flex items-center gap-1 sm:gap-1.5 bg-gold hover:bg-gold-light text-navy font-bold text-[11px] min-[380px]:text-xs sm:text-sm px-2.5 sm:px-3.5 py-2 rounded-lg shadow transition whitespace-nowrap"
           >
-            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <i data-lucide="message-circle" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
             <span>Bs 120 · 75979791</span>
           </a>
+          <button
+            id="btn-menu-movil"
+            type="button"
+            onclick="toggleMenuMovil()"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-gold/35 text-gold-light hover:bg-white/10 transition"
+          >
+            <i id="icon-menu-open" data-lucide="menu" class="w-5 h-5"></i>
+            <i id="icon-menu-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+          </button>
         </div>
+      </div>
+
+      <!-- Menú Desplegable Móvil -->
+      <div id="menu-movil" class="hidden md:hidden pb-4 pt-2 border-t border-gold/20">
+        <nav class="flex flex-col gap-1 text-sm font-medium text-slate-200">
+          <a href="#simulador" onclick="cerrarMenuMovil()" class="px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-gold-light transition">Simulador TCP</a>
+          <a href="#asistente" onclick="cerrarMenuMovil()" class="px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-gold-light transition">Libro Virtual</a>
+          <a href="#explorador" onclick="cerrarMenuMovil()" class="px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-gold-light transition">Índice y Glosario</a>
+          <a href="#difusion" onclick="cerrarMenuMovil()" class="px-3 py-2.5 rounded-lg hover:bg-white/10 hover:text-gold-light transition">Citar y Compartir</a>
+          <button
+            type="button"
+            onclick="cerrarMenuMovil(); abrirModalCita();"
+            class="sm:hidden mt-1 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-gold-pale hover:text-white border border-gold/35 px-3 py-2.5 rounded-lg transition"
+          >
+            <i data-lucide="quote" class="w-3.5 h-3.5 text-gold-light"></i>
+            <span>Citar obra</span>
+          </button>
+        </nav>
       </div>
     </div>
   </header>
@@ -258,25 +326,25 @@
     <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-burgundy/20 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <!-- Columna Izquierda -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-burgundy/40 border border-gold/40 text-gold-pale text-xs font-medium tracking-wide">
-            <i data-lucide="award" class="w-3.5 h-3.5 text-gold-light"></i>
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-burgundy/40 border border-gold/40 text-gold-pale text-[11px] sm:text-xs font-medium tracking-wide max-w-full">
+            <i data-lucide="award" class="w-3.5 h-3.5 text-gold-light shrink-0"></i>
             <span>Primera Edición 2026 · Editorial INNOVA · Cochabamba, Bolivia</span>
           </div>
 
-          <div class="space-y-3">
-            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.2rem] font-bold leading-tight tracking-tight text-white">
+          <div class="space-y-2.5 sm:space-y-3">
+            <h1 class="font-serif text-2xl min-[380px]:text-3xl sm:text-5xl lg:text-[3.2rem] font-bold leading-tight tracking-tight text-white break-words">
               UNIFICACIÓN DEL PRECEDENTE CONSTITUCIONAL
             </h1>
-            <p class="font-serif italic text-xl sm:text-2xl text-gold-light">
+            <p class="font-serif italic text-lg min-[380px]:text-xl sm:text-2xl text-gold-light">
               La avocación constitucional en Bolivia
             </p>
           </div>
 
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          <p class="text-slate-300 text-sm min-[380px]:text-base sm:text-lg leading-relaxed max-w-2xl">
             Obra doctrinal y metodológica sobre la <strong class="text-white">avocación constitucional</strong> como técnica excepcional de la Sala Plena del Tribunal Constitucional Plurinacional para resolver contradicciones jurisprudenciales y garantizar la seguridad jurídica.
           </p>
 
@@ -284,30 +352,30 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
             <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
               <span class="block text-[11px] uppercase tracking-wider text-gold-light">Autor</span>
-              <span class="font-serif text-base font-semibold text-white">M. Sc. Alberto Mercado Carrasco</span>
+              <span class="font-serif text-sm sm:text-base font-semibold text-white">M. Sc. Alberto Mercado Carrasco</span>
             </div>
             <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
               <span class="block text-[11px] uppercase tracking-wider text-gold-light">Prólogo</span>
-              <span class="font-serif text-base font-semibold text-white">Mg. C.S. Abel Zuazo Gutiérrez</span>
+              <span class="font-serif text-sm sm:text-base font-semibold text-white">Mg. C.S. Abel Zuazo Gutiérrez</span>
             </div>
           </div>
 
           <!-- Ficha Comercial -->
           <div class="flex flex-wrap gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
-              <i data-lucide="book-open" class="w-3.5 h-3.5 text-gold-light"></i> 326 páginas
+            <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
+              <i data-lucide="book-open" class="w-3.5 h-3.5 text-gold-light shrink-0"></i> 326 páginas
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold-light"></i> Tapa dura
+            <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold-light shrink-0"></i> Tapa dura
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
-              <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-gold-light"></i> Papel ahuesado
+            <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
+              <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-gold-light shrink-0"></i> Papel ahuesado
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
-              <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-light"></i> Edición 2026
+            <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-light shrink-0"></i> Edición 2026
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
-              <i data-lucide="file-badge" class="w-3.5 h-3.5 text-gold-light"></i> SENAPI 1-2655-D/2026
+            <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 text-slate-100 text-xs font-medium">
+              <i data-lucide="file-badge" class="w-3.5 h-3.5 text-gold-light shrink-0"></i> SENAPI 1-2655-D/2026
             </span>
           </div>
 
@@ -316,34 +384,34 @@
             <div class="flex flex-wrap items-center gap-3">
               <div class="flex items-baseline gap-2 bg-gold/15 border border-gold/45 px-4 py-2 rounded-xl">
                 <span class="text-xs uppercase tracking-wider text-gold-light">Precio</span>
-                <span class="font-serif text-3xl font-bold text-white">Bs 120</span>
+                <span class="font-serif text-2xl sm:text-3xl font-bold text-white">Bs 120</span>
               </div>
-              <span class="text-xs text-slate-300">Pedidos directos WhatsApp: <strong class="text-gold-light">+591 75979791</strong></span>
+              <span class="text-xs text-slate-300">Pedidos directos WhatsApp: <strong class="text-gold-light whitespace-nowrap">+591 75979791</strong></span>
             </div>
 
-            <div class="flex flex-wrap gap-3">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <a
                 href="https://wa.me/59175979791?text=Hola%2C%20deseo%20adquirir%20el%20libro%20Unificaci%C3%B3n%20del%20Precedente%20Constitucional%20%28Edici%C3%B3n%202026%29."
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-navy font-bold px-5 py-3.5 rounded-xl shadow-lg shadow-gold/20 transition text-sm"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-navy font-bold px-5 py-3.5 rounded-xl shadow-lg shadow-gold/20 transition text-sm"
               >
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
                 <span>Pedir por WhatsApp 75979791</span>
               </a>
               <a
                 href="#asistente"
-                class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-5 py-3.5 rounded-xl transition text-sm"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-5 py-3.5 rounded-xl transition text-sm"
               >
-                <i data-lucide="sparkles" class="w-4 h-4 text-gold-light"></i>
+                <i data-lucide="sparkles" class="w-4 h-4 text-gold-light shrink-0"></i>
                 <span>Consultar al Libro Virtual</span>
               </a>
               <button
                 type="button"
                 onclick="abrirModalCita()"
-                class="inline-flex items-center justify-center gap-2 bg-burgundy hover:bg-burgundy-light text-white border border-gold/30 font-semibold px-5 py-3.5 rounded-xl transition text-sm"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-burgundy hover:bg-burgundy-light text-white border border-gold/30 font-semibold px-5 py-3.5 rounded-xl transition text-sm"
               >
-                <i data-lucide="quote" class="w-4 h-4 text-gold-light"></i>
+                <i data-lucide="quote" class="w-4 h-4 text-gold-light shrink-0"></i>
                 <span>Citar esta obra</span>
               </button>
             </div>
@@ -353,50 +421,50 @@
         <!-- Columna Derecha: Portada Virtual 3D -->
         <div class="lg:col-span-5 flex flex-col items-center">
           <div class="book-scene py-4">
-            <div class="book-3d" title="Pasa el cursor para inclinar la portada 3D">
+            <div class="book-3d" onclick="this.classList.toggle('is-tilted')" title="Pasa el cursor o toca para inclinar la portada 3D">
               <div class="book-back"></div>
               <div class="book-pages"></div>
               <div class="book-spine">
                 <span class="book-spine-text">UNIFICACIÓN DEL PRECEDENTE CONSTITUCIONAL · A. MERCADO</span>
               </div>
               <div class="book-front">
-                <div class="pl-3">
-                  <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-gold-light mb-3">
+                <div class="pl-2.5 min-[400px]:pl-3">
+                  <div class="flex items-center justify-between text-[8.5px] min-[400px]:text-[10px] tracking-[0.15em] min-[400px]:tracking-[0.2em] uppercase text-gold-light mb-2.5 min-[400px]:mb-3">
                     <span>Derecho Constitucional</span>
                     <span>Edición 2026</span>
                   </div>
-                  <div class="w-12 h-0.5 bg-gold mb-4"></div>
-                  <h2 class="font-serif text-xl sm:text-2xl font-bold leading-snug text-white tracking-wide">
+                  <div class="w-10 min-[400px]:w-12 h-0.5 bg-gold mb-3 min-[400px]:mb-4"></div>
+                  <h2 class="font-serif text-base min-[400px]:text-xl sm:text-2xl font-bold leading-snug text-white tracking-wide">
                     UNIFICACIÓN DEL PRECEDENTE CONSTITUCIONAL
                   </h2>
-                  <p class="font-serif italic text-sm text-gold-light mt-3 leading-snug">
+                  <p class="font-serif italic text-xs min-[400px]:text-sm text-gold-light mt-2 min-[400px]:mt-3 leading-snug">
                     La avocación constitucional en Bolivia
                   </p>
                 </div>
 
                 <!-- Emblema central -->
-                <div class="pl-3 my-auto flex items-center justify-center py-3">
-                  <div class="w-20 h-20 rounded-full border border-gold/45 bg-burgundy/25 flex items-center justify-center">
-                    <i data-lucide="landmark" class="w-9 h-9 text-gold-light"></i>
+                <div class="pl-2.5 min-[400px]:pl-3 my-auto flex items-center justify-center py-2 min-[400px]:py-3">
+                  <div class="w-16 h-16 min-[400px]:w-20 min-[400px]:h-20 rounded-full border border-gold/45 bg-burgundy/25 flex items-center justify-center">
+                    <i data-lucide="landmark" class="w-7 h-7 min-[400px]:w-9 min-[400px]:h-9 text-gold-light"></i>
                   </div>
                 </div>
 
                 <!-- Pie de portada -->
-                <div class="pl-3 border-t border-gold/35 pt-3">
-                  <p class="text-xs font-semibold tracking-wider text-white uppercase">
+                <div class="pl-2.5 min-[400px]:pl-3 border-t border-gold/35 pt-2.5 min-[400px]:pt-3">
+                  <p class="text-[10.5px] min-[400px]:text-xs font-semibold tracking-wider text-white uppercase">
                     M. Sc. Alberto Mercado Carrasco
                   </p>
-                  <div class="flex items-center justify-between mt-2">
-                    <span class="text-[10px] text-slate-300">Tapa dura · 326 págs.</span>
-                    <span class="text-[10px] font-bold tracking-widest uppercase text-gold-light">Editorial INNOVA</span>
+                  <div class="flex items-center justify-between mt-1.5 min-[400px]:mt-2 gap-1">
+                    <span class="text-[9px] min-[400px]:text-[10px] text-slate-300">Tapa dura · 326 págs.</span>
+                    <span class="text-[9px] min-[400px]:text-[10px] font-bold tracking-widest uppercase text-gold-light">Editorial INNOVA</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <p class="text-xs text-slate-400 mt-2 flex items-center gap-1.5">
-            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-gold-light"></i>
-            <span>Pasa el cursor sobre la cubierta para ver el relieve 3D</span>
+          <p class="text-xs text-slate-400 mt-2 flex items-center justify-center text-center gap-1.5 px-2">
+            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-gold-light shrink-0"></i>
+            <span>Pasa el cursor o toca la cubierta para ver el relieve 3D</span>
           </p>
         </div>
       </div>
@@ -404,11 +472,11 @@
   </section>
 
   <!-- ==================== 2. SIMULADOR RÁPIDO DE CONTRADICCIONES ==================== -->
-  <section id="simulador" class="py-16 sm:py-20 bg-paper border-b border-navy/10 bg-editorial-dots">
+  <section id="simulador" class="scroll-mt-20 py-12 sm:py-20 bg-paper border-b border-navy/10 bg-editorial-dots">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-10">
+      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
         <span class="text-xs font-bold uppercase tracking-widest text-burgundy">Simulador Jurisprudencial Interactivo</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-2">
           Contradicciones en el TCP: Sala A vs. Sala B → Sala Plena
         </h2>
         <p class="text-slate-600 mt-3 text-sm sm:text-base">
@@ -417,7 +485,7 @@
       </div>
 
       <!-- Selector de los 4 Casos -->
-      <div id="selector-casos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+      <div id="selector-casos" class="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 mb-6 sm:mb-8">
         <!-- Renderizado dinámicamente -->
       </div>
 
@@ -429,13 +497,13 @@
   </section>
 
   <!-- ==================== 3. ASISTENTE VIRTUAL DEL LIBRO (/api/consultar + LOCAL) ==================== -->
-  <section id="asistente" class="py-16 sm:py-20 bg-white border-b border-navy/10">
+  <section id="asistente" class="scroll-mt-20 py-12 sm:py-20 bg-white border-b border-navy/10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-10">
+      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
         <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-gold">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Apartado Virtual Dinámico
         </span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-2">
           Asistente Virtual del Libro
         </h2>
         <p class="text-slate-600 mt-3 text-sm sm:text-base">
@@ -445,19 +513,19 @@
 
       <div class="bg-paper rounded-2xl border border-navy/15 shadow-md p-4 sm:p-6">
         <form id="form-consulta" class="flex flex-col sm:flex-row gap-3">
-          <div class="relative flex-1">
-            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <div class="relative flex-1 min-w-0">
+            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2"></i>
             <input
               id="input-consulta"
               type="text"
               placeholder="Escribe tu consulta jurídica sobre la obra..."
-              class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white border border-navy/15 text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold text-sm sm:text-base"
+              class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white border border-navy/15 text-navy placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold text-base"
               required
             />
           </div>
           <button
             type="submit"
-            class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white font-semibold px-6 py-3.5 rounded-xl shadow transition text-sm sm:text-base shrink-0"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white font-semibold px-6 py-3.5 rounded-xl shadow transition text-sm sm:text-base shrink-0"
           >
             <i data-lucide="send" class="w-4 h-4 text-gold-light"></i>
             <span>Consultar</span>
@@ -468,35 +536,35 @@
         <div class="mt-4">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block mb-2">Preguntas rápidas:</span>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="consultarTema('¿Qué es la avocación constitucional?')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+            <button type="button" onclick="consultarTema('¿Qué es la avocación constitucional?')" class="text-xs text-left leading-snug bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
               ¿Qué es la avocación constitucional?
             </button>
-            <button type="button" onclick="consultarTema('Diferencia entre ratio decidendi y obiter dicta')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+            <button type="button" onclick="consultarTema('Diferencia entre ratio decidendi y obiter dicta')" class="text-xs text-left leading-snug bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
               Diferencia entre ratio decidendi y obiter dicta
             </button>
-            <button type="button" onclick="consultarTema('Avocación vs. Resolución de Doctrina Constitucional')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+            <button type="button" onclick="consultarTema('Avocación vs. Resolución de Doctrina Constitucional')" class="text-xs text-left leading-snug bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
               Avocación vs. Resolución de Doctrina Constitucional
             </button>
-            <button type="button" onclick="consultarTema('¿Qué resuelve la SCP 0004/2026?')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+            <button type="button" onclick="consultarTema('¿Qué resuelve la SCP 0004/2026?')" class="text-xs text-left leading-snug bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
               ¿Qué resuelve la SCP 0004/2026?
             </button>
-            <button type="button" onclick="consultarTema('Estructura de la sentencia constitucional')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+            <button type="button" onclick="consultarTema('Estructura de la sentencia constitucional')" class="text-xs text-left leading-snug bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
               Estructura de la sentencia constitucional
             </button>
-            <button type="button" onclick="consultarTema('Límites y riesgos de la avocación')" class="text-xs bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
+            <button type="button" onclick="consultarTema('Límites y riesgos de la avocación')" class="text-xs text-left leading-snug bg-white hover:bg-gold-pale text-navy border border-navy/15 px-3 py-1.5 rounded-full transition">
               Límites y riesgos de la avocación
             </button>
           </div>
         </div>
 
         <!-- Resultado de la consulta -->
-        <div id="resultado-consulta" class="mt-6 bg-white rounded-xl border border-navy/10 p-5 sm:p-6 shadow-sm">
+        <div id="resultado-consulta" class="mt-6 bg-white rounded-xl border border-navy/10 p-4 sm:p-6 shadow-sm">
           <div class="flex items-start gap-3">
             <div class="w-9 h-9 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0 mt-0.5">
               <i data-lucide="book-open-check" class="w-5 h-5"></i>
             </div>
-            <div>
-              <h3 class="font-serif text-lg font-bold text-navy">Listo para orientar tu lectura</h3>
+            <div class="min-w-0">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-navy">Listo para orientar tu lectura</h3>
               <p class="text-sm text-slate-600 mt-1 leading-relaxed">
                 Formula cualquier pregunta sobre la obra o elige una de las consultas sugeridas. El sistema te entregará una síntesis doctrinal precisa y las <strong>páginas exactas</strong> de la edición impresa (326 págs., Editorial INNOVA).
               </p>
@@ -508,11 +576,11 @@
   </section>
 
   <!-- ==================== 4. EXPLORADOR ESTRUCTURAL DE LA OBRA (3 PESTAÑAS) ==================== -->
-  <section id="explorador" class="py-16 sm:py-20 bg-paper border-b border-navy/10">
+  <section id="explorador" class="scroll-mt-20 py-12 sm:py-20 bg-paper border-b border-navy/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-10">
+      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
         <span class="text-xs font-bold uppercase tracking-widest text-gold">Arquitectura de la Obra</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-2">
           Explorador Estructural del Libro
         </h2>
         <p class="text-slate-600 mt-3 text-sm sm:text-base">
@@ -521,17 +589,17 @@
       </div>
 
       <!-- Pestañas -->
-      <div class="flex flex-wrap justify-center gap-2 mb-8">
-        <button id="tab-btn-capitulos" onclick="cambiarTab('capitulos')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-navy text-white shadow">
-          <i data-lucide="book-open" class="w-4 h-4 text-gold-light"></i>
+      <div class="grid grid-cols-1 sm:flex sm:flex-wrap sm:justify-center gap-2 mb-6 sm:mb-8">
+        <button id="tab-btn-capitulos" onclick="cambiarTab('capitulos')" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-navy text-white shadow">
+          <i data-lucide="book-open" class="w-4 h-4 text-gold-light shrink-0"></i>
           <span>1. Índice de Capítulos</span>
         </button>
-        <button id="tab-btn-cuadros" onclick="cambiarTab('cuadros')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-navy border border-navy/15 hover:bg-gold-pale">
-          <i data-lucide="table-2" class="w-4 h-4 text-gold"></i>
+        <button id="tab-btn-cuadros" onclick="cambiarTab('cuadros')" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-navy border border-navy/15 hover:bg-gold-pale">
+          <i data-lucide="table-2" class="w-4 h-4 text-gold shrink-0"></i>
           <span>2. Cuadros (11) y Figuras (2)</span>
         </button>
-        <button id="tab-btn-glosario" onclick="cambiarTab('glosario')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-navy border border-navy/15 hover:bg-gold-pale">
-          <i data-lucide="bookmark-check" class="w-4 h-4 text-burgundy"></i>
+        <button id="tab-btn-glosario" onclick="cambiarTab('glosario')" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-navy border border-navy/15 hover:bg-gold-pale">
+          <i data-lucide="bookmark-check" class="w-4 h-4 text-burgundy shrink-0"></i>
           <span>3. Glosario Doctrinal</span>
         </button>
       </div>
@@ -542,12 +610,12 @@
       <!-- Pestaña 2: Cuadros y Figuras -->
       <div id="tab-cuadros" class="hidden fade-in max-w-4xl mx-auto">
         <div class="bg-white rounded-2xl border border-navy/15 shadow-sm overflow-hidden">
-          <div class="p-5 bg-navy text-white flex items-center justify-between">
-            <div>
-              <h3 class="font-serif text-lg font-bold">Índice de Cuadros Metodológicos y Figuras</h3>
+          <div class="p-4 sm:p-5 bg-navy text-white flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h3 class="font-serif text-base sm:text-lg font-bold">Índice de Cuadros Metodológicos y Figuras</h3>
               <p class="text-xs text-slate-300 mt-0.5">Matrices comparativas y diagramas de procedimiento incluidos en la obra</p>
             </div>
-            <i data-lucide="layers" class="w-6 h-6 text-gold-light"></i>
+            <i data-lucide="layers" class="w-6 h-6 text-gold-light shrink-0"></i>
           </div>
           <div id="lista-cuadros" class="divide-y divide-slate-100"></div>
         </div>
@@ -559,23 +627,23 @@
   </section>
 
   <!-- ==================== 5. DIFUSIÓN, CITACIÓN, CÁPSULAS, EMBED Y QR ==================== -->
-  <section id="difusion" class="py-16 sm:py-20 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+  <section id="difusion" class="scroll-mt-20 py-12 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
 
       <!-- Cápsulas Compartibles -->
       <div>
-        <div class="text-center max-w-2xl mx-auto mb-8">
+        <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
           <span class="text-xs font-bold uppercase tracking-widest text-burgundy">Difusión Académica</span>
-          <h2 class="font-serif text-3xl font-bold text-navy mt-2">Cápsulas Listas para Compartir</h2>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-2">Cápsulas Listas para Compartir</h2>
           <p class="text-slate-600 text-sm mt-2">Comparte ideas clave de la obra en WhatsApp, LinkedIn o Facebook en un clic.</p>
         </div>
-        <div id="grid-capsulas" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        <div id="grid-capsulas" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"></div>
       </div>
 
       <!-- Tarjeta de Citación + Código QR + Embed -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6">
         <!-- Citación Rápida -->
-        <div class="lg:col-span-5 bg-paper rounded-2xl p-6 border border-navy/15 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="md:col-span-2 lg:col-span-5 bg-paper rounded-2xl p-5 sm:p-6 border border-navy/15 shadow-sm flex flex-col justify-between space-y-4">
           <div>
             <div class="flex items-center gap-2 text-burgundy font-bold text-xs uppercase tracking-wider mb-1">
               <i data-lucide="quote" class="w-4 h-4"></i> Citar esta obra
@@ -583,44 +651,44 @@
             <h3 class="font-serif text-xl font-bold text-navy">Referencias Bibliográficas</h3>
             <div class="mt-4 space-y-3">
               <div class="bg-white p-3.5 rounded-xl border border-navy/10">
-                <div class="flex items-center justify-between mb-1">
+                <div class="flex items-center justify-between gap-2 mb-1">
                   <span class="text-[11px] font-bold uppercase text-gold">APA 7.ª edición</span>
-                  <button type="button" onclick="copiarCita('apa')" class="text-xs font-semibold text-navy hover:text-gold inline-flex items-center gap-1">
+                  <button type="button" onclick="copiarCita('apa')" class="text-xs font-semibold text-navy hover:text-gold inline-flex items-center gap-1 shrink-0">
                     <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
                   </button>
                 </div>
-                <p class="text-xs text-slate-700 leading-relaxed">
+                <p class="text-xs text-slate-700 leading-relaxed break-words">
                   Mercado Carrasco, A. (2026). <em>Unificación del precedente constitucional: La avocación constitucional en Bolivia</em>. Editorial INNOVA.
                 </p>
               </div>
               <div class="bg-white p-3.5 rounded-xl border border-navy/10">
-                <div class="flex items-center justify-between mb-1">
+                <div class="flex items-center justify-between gap-2 mb-1">
                   <span class="text-[11px] font-bold uppercase text-gold">Formato Jurídico / Pie de página</span>
-                  <button type="button" onclick="copiarCita('juridico')" class="text-xs font-semibold text-navy hover:text-gold inline-flex items-center gap-1">
+                  <button type="button" onclick="copiarCita('juridico')" class="text-xs font-semibold text-navy hover:text-gold inline-flex items-center gap-1 shrink-0">
                     <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
                   </button>
                 </div>
-                <p class="text-xs text-slate-700 leading-relaxed">
+                <p class="text-xs text-slate-700 leading-relaxed break-words">
                   MERCADO CARRASCO, Alberto. <em>Unificación del precedente constitucional: La avocación constitucional en Bolivia</em>. 1.ª ed. Cochabamba: Editorial INNOVA, 2026.
                 </p>
               </div>
             </div>
           </div>
-          <div class="flex flex-wrap gap-2 pt-2">
-            <button type="button" onclick="compartirRed('whatsapp')" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+          <div class="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2 pt-2">
+            <button type="button" onclick="compartirRed('whatsapp')" class="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i> WhatsApp
             </button>
-            <button type="button" onclick="compartirRed('linkedin')" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition">
-              <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
+            <button type="button" onclick="compartirRed('linkedin')" class="inline-flex items-center justify-center gap-1.5 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition">
+              <i data-lucide="linkedin" class="w-3.5 h-3.5 shrink-0"></i> LinkedIn
             </button>
-            <button type="button" onclick="compartirRed('facebook')" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition">
-              <i data-lucide="facebook" class="w-3.5 h-3.5"></i> Facebook
+            <button type="button" onclick="compartirRed('facebook')" class="inline-flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition">
+              <i data-lucide="facebook" class="w-3.5 h-3.5 shrink-0"></i> Facebook
             </button>
           </div>
         </div>
 
         <!-- Generador Embed -->
-        <div class="lg:col-span-4 bg-paper rounded-2xl p-6 border border-navy/15 shadow-sm flex flex-col justify-between">
+        <div class="md:col-span-1 lg:col-span-4 bg-paper rounded-2xl p-5 sm:p-6 border border-navy/15 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-2 text-gold font-bold text-xs uppercase tracking-wider mb-1">
               <i data-lucide="code-2" class="w-4 h-4"></i> Inserción Externa
@@ -633,7 +701,7 @@
               id="codigo-embed"
               readonly
               rows="4"
-              class="mt-3 w-full font-mono text-[11px] bg-navy text-gold-pale p-3 rounded-xl border border-navy/20 focus:outline-none resize-none"
+              class="mt-3 w-full font-mono text-[11px] bg-navy text-gold-pale p-3 rounded-xl border border-navy/20 focus:outline-none resize-none break-all"
             ></textarea>
           </div>
           <button
@@ -647,7 +715,7 @@
         </div>
 
         <!-- Tarjeta Código QR -->
-        <div class="lg:col-span-3 bg-navy text-white rounded-2xl p-6 border border-gold/35 shadow-sm flex flex-col items-center justify-between text-center">
+        <div class="md:col-span-1 lg:col-span-3 bg-navy text-white rounded-2xl p-5 sm:p-6 border border-gold/35 shadow-sm flex flex-col items-center justify-between text-center">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-widest text-gold-light">Para Clases y Presentaciones</span>
             <h3 class="font-serif text-lg font-bold mt-1">Escanea el Libro Virtual</h3>
@@ -657,7 +725,7 @@
               id="qr-img"
               src=""
               alt="Código QR del Libro Virtual"
-              class="w-36 h-36 object-contain rounded"
+              class="w-32 h-32 sm:w-36 sm:h-36 object-contain rounded"
               onerror="this.src='https://placehold.co/160x160/f8f5ef/0f1e36?text=QR+Libro+2026'"
             />
           </div>
@@ -671,10 +739,10 @@
 
   <!-- ==================== FOOTER EDITORIAL ==================== -->
   <footer class="bg-navy-dark text-slate-300 border-t border-gold/25">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 sm:pb-12">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div class="md:col-span-8 space-y-2">
-          <p class="font-serif text-lg font-bold text-white">UNIFICACIÓN DEL PRECEDENTE CONSTITUCIONAL</p>
+          <p class="font-serif text-base sm:text-lg font-bold text-white">UNIFICACIÓN DEL PRECEDENTE CONSTITUCIONAL</p>
           <p class="text-xs text-gold-light">La avocación constitucional en Bolivia · Primera Edición 2026</p>
           <p class="text-xs text-slate-400 leading-relaxed pt-1">
             © 2026 M. Sc. Alberto Mercado Carrasco · Editorial INNOVA · Cochabamba - Bolivia · Registro SENAPI: 1-2655-D/2026. Todos los derechos reservados. Prohibida su reproducción total o parcial sin autorización previa y escrita del titular de los derechos patrimoniales.
@@ -688,7 +756,7 @@
               href="https://wa.me/59175979791?text=Hola%2C%20deseo%20adquirir%20el%20libro%20Unificaci%C3%B3n%20del%20Precedente%20Constitucional%20%28Edici%C3%B3n%202026%29."
               target="_blank"
               rel="noopener noreferrer"
-              class="text-gold-light hover:underline font-semibold"
+              class="text-gold-light hover:underline font-semibold whitespace-nowrap"
             >+591 75979791</a>
           </p>
           <p class="text-slate-400">Precio: Bs 120 · Tapa dura · 326 páginas</p>
@@ -703,44 +771,44 @@
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Pedidos WhatsApp 75979791"
-    class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-xl shadow-emerald-950/30 transition transform hover:scale-105"
+    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full shadow-xl shadow-emerald-950/30 transition transform hover:scale-105"
   >
-    <i data-lucide="message-circle" class="w-5 h-5"></i>
-    <span class="text-xs sm:text-sm font-bold">Pedidos 75979791</span>
+    <i data-lucide="message-circle" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
+    <span class="text-xs sm:text-sm font-bold whitespace-nowrap">Pedidos 75979791</span>
   </a>
 
   <!-- ==================== MODAL CITAR ESTA OBRA ==================== -->
-  <div id="modal-cita" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-dark/70 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gold/40 fade-in">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+  <div id="modal-cita" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-dark/70 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-gold/40 fade-in">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
         <div class="flex items-center gap-2">
-          <i data-lucide="quote" class="w-5 h-5 text-burgundy"></i>
-          <h3 class="font-serif text-xl font-bold text-navy">Citar esta obra</h3>
+          <i data-lucide="quote" class="w-5 h-5 text-burgundy shrink-0"></i>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-navy">Citar esta obra</h3>
         </div>
-        <button type="button" onclick="cerrarModalCita()" class="p-1.5 rounded-lg hover:bg-paper text-slate-500">
+        <button type="button" onclick="cerrarModalCita()" class="p-1.5 rounded-lg hover:bg-paper text-slate-500 shrink-0" aria-label="Cerrar modal">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <div class="mt-4 space-y-4">
-        <div class="bg-paper p-4 rounded-xl border border-navy/10">
-          <div class="flex items-center justify-between mb-1.5">
+        <div class="bg-paper p-3.5 sm:p-4 rounded-xl border border-navy/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <span class="text-xs font-bold uppercase text-gold">APA 7.ª edición</span>
             <button type="button" onclick="copiarCita('apa')" class="text-xs font-bold bg-navy text-white px-2.5 py-1 rounded-lg hover:bg-navy-light transition">
               Copiar APA
             </button>
           </div>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed break-words">
             Mercado Carrasco, A. (2026). <em>Unificación del precedente constitucional: La avocación constitucional en Bolivia</em>. Editorial INNOVA.
           </p>
         </div>
-        <div class="bg-paper p-4 rounded-xl border border-navy/10">
-          <div class="flex items-center justify-between mb-1.5">
+        <div class="bg-paper p-3.5 sm:p-4 rounded-xl border border-navy/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <span class="text-xs font-bold uppercase text-gold">Formato Jurídico / Pie de página</span>
             <button type="button" onclick="copiarCita('juridico')" class="text-xs font-bold bg-navy text-white px-2.5 py-1 rounded-lg hover:bg-navy-light transition">
               Copiar Jurídico
             </button>
           </div>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed break-words">
             MERCADO CARRASCO, Alberto. <em>Unificación del precedente constitucional: La avocación constitucional en Bolivia</em>. 1.ª ed. Cochabamba: Editorial INNOVA, 2026.
           </p>
         </div>
@@ -749,8 +817,8 @@
   </div>
 
   <!-- ==================== TOAST DE NOTIFICACIÓN ==================== -->
-  <div id="toast" class="fixed bottom-20 right-5 z-50 hidden bg-navy text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl border border-gold/40 items-center gap-2">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-light"></i>
+  <div id="toast" class="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-5 z-50 hidden bg-navy text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl border border-gold/40 items-center justify-center sm:justify-start gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-light shrink-0"></i>
     <span id="toast-msg">Copiado al portapapeles</span>
   </div>
 
@@ -1073,14 +1141,14 @@
           <button
             type="button"
             onclick="renderSimulador('${c.id}')"
-            class="text-left p-4 rounded-xl border transition ${
+            class="text-left p-3.5 sm:p-4 rounded-xl border transition min-w-0 ${
               activo
                 ? 'bg-navy text-white border-gold shadow-md'
                 : 'bg-white text-navy border-navy/15 hover:border-gold/60'
             }"
           >
             <span class="block text-[10px] font-bold uppercase tracking-wider ${activo ? 'text-gold-light' : 'text-burgundy'}">${c.etiqueta}</span>
-            <span class="block font-serif text-base font-bold mt-0.5">${c.tituloCorto}</span>
+            <span class="block font-serif text-sm sm:text-base font-bold mt-0.5 leading-snug">${c.tituloCorto}</span>
             <span class="block text-[11px] mt-1 ${activo ? 'text-slate-300' : 'text-slate-500'}">${c.sentencia}</span>
           </button>
         `;
@@ -1089,32 +1157,32 @@
       const caso = CASOS_SIMULADOR.find(c => c.id === casoId) || CASOS_SIMULADOR[0];
       const visor = document.getElementById('visor-simulador');
       visor.innerHTML = `
-        <div class="bg-white rounded-2xl border border-navy/15 shadow-sm p-5 sm:p-8 space-y-6 fade-in">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
-            <div>
+        <div class="bg-white rounded-2xl border border-navy/15 shadow-sm p-4 sm:p-8 space-y-5 sm:space-y-6 fade-in">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div class="min-w-0">
               <span class="text-xs font-bold uppercase tracking-wider text-gold">${caso.sentencia} · ${caso.fecha}</span>
-              <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy mt-1">${caso.problema}</h3>
+              <h3 class="font-serif text-lg sm:text-2xl font-bold text-navy mt-1 leading-snug break-words">${caso.problema}</h3>
             </div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-pale text-navy text-xs font-bold">
-              <i data-lucide="book-marked" class="w-3.5 h-3.5 text-gold"></i> ${caso.ubicacion}
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-pale text-navy text-[11px] sm:text-xs font-bold shrink-0">
+              <i data-lucide="book-marked" class="w-3.5 h-3.5 text-gold shrink-0"></i> ${caso.ubicacion}
             </span>
           </div>
 
           <!-- Sala A vs Sala B -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="rounded-xl p-5 bg-emerald-50/60 border border-emerald-600/30">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+            <div class="rounded-xl p-4 sm:p-5 bg-emerald-50/60 border border-emerald-600/30">
               <div class="flex items-center justify-between mb-2">
-                <span class="font-serif text-lg font-bold text-navy">Sala A</span>
-                <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">✓</span>
+                <span class="font-serif text-base sm:text-lg font-bold text-navy">Sala A</span>
+                <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">✓</span>
               </div>
               <p class="text-xs font-bold uppercase tracking-wide text-emerald-900 mb-1">${caso.salaA.criterio}</p>
               <p class="text-sm text-slate-700 leading-relaxed">${caso.salaA.detalle}</p>
             </div>
 
-            <div class="rounded-xl p-5 bg-burgundy-pale/70 border border-burgundy/30">
+            <div class="rounded-xl p-4 sm:p-5 bg-burgundy-pale/70 border border-burgundy/30">
               <div class="flex items-center justify-between mb-2">
-                <span class="font-serif text-lg font-bold text-navy">Sala B</span>
-                <span class="w-8 h-8 rounded-full bg-burgundy text-white flex items-center justify-center font-bold text-sm">✕</span>
+                <span class="font-serif text-base sm:text-lg font-bold text-navy">Sala B</span>
+                <span class="w-8 h-8 rounded-full bg-burgundy text-white flex items-center justify-center font-bold text-sm shrink-0">✕</span>
               </div>
               <p class="text-xs font-bold uppercase tracking-wide text-burgundy mb-1">${caso.salaB.criterio}</p>
               <p class="text-sm text-slate-700 leading-relaxed">${caso.salaB.detalle}</p>
@@ -1122,9 +1190,9 @@
           </div>
 
           <!-- Resolución Sala Plena -->
-          <div class="bg-navy text-white rounded-xl p-5 border border-gold/40">
+          <div class="bg-navy text-white rounded-xl p-4 sm:p-5 border border-gold/40">
             <div class="flex items-center gap-2 text-gold-light text-xs font-bold uppercase tracking-wider mb-2">
-              <i data-lucide="landmark" class="w-4 h-4"></i>
+              <i data-lucide="landmark" class="w-4 h-4 shrink-0"></i>
               <span>Unificación por Sala Plena (Avocación Constitucional)</span>
             </div>
             <p class="text-sm text-slate-100 leading-relaxed">${caso.unificacion}</p>
@@ -1141,23 +1209,26 @@
           <button
             type="button"
             onclick="toggleAcordeon(${idx})"
-            class="w-full text-left px-5 sm:px-6 py-4 flex items-center justify-between gap-4 hover:bg-paper/70 transition"
+            class="w-full text-left px-4 sm:px-6 py-4 flex items-center justify-between gap-3 sm:gap-4 hover:bg-paper/70 transition"
           >
-            <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
-              <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-navy text-gold-light w-fit">${cap.num}</span>
-              <h3 class="font-serif text-base sm:text-lg font-bold text-navy">${cap.titulo}</h3>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-navy text-gold-light w-fit shrink-0">${cap.num}</span>
+                <span class="sm:hidden text-[11px] font-semibold text-gold bg-gold-pale px-2 py-0.5 rounded-full">${cap.paginas}</span>
+              </div>
+              <h3 class="font-serif text-base sm:text-lg font-bold text-navy leading-snug break-words">${cap.titulo}</h3>
             </div>
             <div class="flex items-center gap-3 shrink-0">
               <span class="hidden sm:inline text-xs font-semibold text-gold bg-gold-pale px-2.5 py-1 rounded-full">${cap.paginas}</span>
               <i id="icon-acordeon-${idx}" data-lucide="chevron-down" class="w-5 h-5 text-navy transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}"></i>
             </div>
           </button>
-          <div id="body-acordeon-${idx}" class="${idx === 0 ? '' : 'hidden'} px-5 sm:px-6 pb-5 pt-2 border-t border-slate-100">
+          <div id="body-acordeon-${idx}" class="${idx === 0 ? '' : 'hidden'} px-4 sm:px-6 pb-5 pt-2 border-t border-slate-100">
             <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
               ${cap.subtitulos.map(s => `
                 <li class="flex items-start gap-2">
-                  <span class="text-gold font-bold mt-0.5">•</span>
-                  <span>${s}</span>
+                  <span class="text-gold font-bold mt-0.5 shrink-0">•</span>
+                  <span class="break-words">${s}</span>
                 </li>
               `).join('')}
             </ul>
@@ -1170,9 +1241,9 @@
       const container = document.getElementById('lista-cuadros');
       container.innerHTML = CUADROS_FIGURAS.map(item => `
         <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-paper/60 transition">
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-start sm:items-center gap-2.5 min-w-0">
             <span class="text-xs font-bold px-2.5 py-1 rounded-md ${item.tipo.startsWith('Figura') ? 'bg-burgundy-pale text-burgundy' : 'bg-gold-pale text-navy'} shrink-0">${item.tipo}</span>
-            <h4 class="font-medium text-sm text-navy">${item.titulo}</h4>
+            <h4 class="font-medium text-sm text-navy leading-snug break-words">${item.titulo}</h4>
           </div>
           <span class="text-xs font-bold text-gold shrink-0 bg-paper px-3 py-1 rounded-full border border-gold/30 w-fit">${item.pag}</span>
         </div>
@@ -1182,10 +1253,10 @@
     function renderGlosario() {
       const container = document.getElementById('tab-glosario');
       container.innerHTML = GLOSARIO.map(g => `
-        <div class="bg-white rounded-2xl p-5 border border-navy/15 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <h3 class="font-serif text-lg font-bold text-navy">${g.termino}</h3>
-            <span class="text-[11px] font-bold text-burgundy bg-burgundy-pale px-2.5 py-0.5 rounded-full">${g.pag}</span>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-navy/15 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-navy">${g.termino}</h3>
+            <span class="text-[11px] font-bold text-burgundy bg-burgundy-pale px-2.5 py-0.5 rounded-full shrink-0">${g.pag}</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${g.def}</p>
         </div>
@@ -1214,8 +1285,30 @@
     }
 
     // =========================================================================
-    // 3. INTERACCIONES UI, CITACIÓN, REDES Y MODAL
+    // 3. INTERACCIONES UI, MENÚ MÓVIL, CITACIÓN, REDES Y MODAL
     // =========================================================================
+
+    function toggleMenuMovil() {
+      const menu = document.getElementById('menu-movil');
+      const btn = document.getElementById('btn-menu-movil');
+      const openIcon = document.getElementById('icon-menu-open');
+      const closeIcon = document.getElementById('icon-menu-close');
+      const isHidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      openIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+    }
+
+    function cerrarMenuMovil() {
+      const menu = document.getElementById('menu-movil');
+      const btn = document.getElementById('btn-menu-movil');
+      const openIcon = document.getElementById('icon-menu-open');
+      const closeIcon = document.getElementById('icon-menu-close');
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      openIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    }
 
     function toggleAcordeon(idx) {
       document.getElementById(`body-acordeon-${idx}`).classList.toggle('hidden');
@@ -1228,10 +1321,10 @@
         const btn = document.getElementById(`tab-btn-${t}`);
         if (t === tab) {
           panel.classList.remove('hidden');
-          btn.className = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-navy text-white shadow';
+          btn.className = 'inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-navy text-white shadow';
         } else {
           panel.classList.add('hidden');
-          btn.className = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-navy border border-navy/15 hover:bg-gold-pale';
+          btn.className = 'inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-navy border border-navy/15 hover:bg-gold-pale';
         }
       });
     }
@@ -1350,26 +1443,26 @@
       box.innerHTML = `
         <div class="fade-in space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-navy text-gold-light text-xs font-bold">${datos.capitulo}</span>
-              <h3 class="font-serif text-lg sm:text-xl font-bold text-navy">${datos.titulo}</h3>
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="px-2.5 py-1 rounded-md bg-navy text-gold-light text-xs font-bold shrink-0">${datos.capitulo}</span>
+              <h3 class="font-serif text-base sm:text-xl font-bold text-navy break-words">${datos.titulo}</h3>
             </div>
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${esIA ? 'bg-emerald-100 text-emerald-800' : 'bg-gold-pale text-navy'}">
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full shrink-0 ${esIA ? 'bg-emerald-100 text-emerald-800' : 'bg-gold-pale text-navy'}">
               ${esIA ? '✨ Respuesta IA en vivo' : '📖 Guía Doctrinal del Libro'}
             </span>
           </div>
 
-          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${datos.respuesta}</p>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed break-words">${datos.respuesta}</p>
 
           <div class="bg-paper rounded-xl p-4 border border-gold/35">
             <span class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-1.5 mb-2">
-              <i data-lucide="book-marked" class="w-4 h-4 text-gold"></i>
+              <i data-lucide="book-marked" class="w-4 h-4 text-gold shrink-0"></i>
               Páginas exactas donde revisar en la edición impresa:
             </span>
             <div class="flex flex-wrap gap-2">
               ${datos.paginas.map(p => `
                 <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-white border border-navy/15 text-xs font-semibold text-navy">
-                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-gold"></i> ${p}
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-gold shrink-0"></i> ${p}
                 </span>
               `).join('')}
             </div>
@@ -1388,7 +1481,7 @@
 
       box.innerHTML = `
         <div class="flex items-center gap-3 text-sm text-slate-600 py-4">
-          <div class="w-5 h-5 border-2 border-gold border-t-navy rounded-full animate-spin"></div>
+          <div class="w-5 h-5 border-2 border-gold border-t-navy rounded-full animate-spin shrink-0"></div>
           <span>Consultando la obra de M. Sc. Alberto Mercado Carrasco...</span>
         </div>
       `;
@@ -1452,6 +1545,11 @@
       // Cerrar modal al hacer clic fuera
       document.getElementById('modal-cita').addEventListener('click', (e) => {
         if (e.target.id === 'modal-cita') cerrarModalCita();
+      });
+
+      // Cerrar modal con tecla Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarModalCita();
       });
 
       lucide.createIcons();
